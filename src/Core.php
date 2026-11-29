@@ -93,7 +93,8 @@ final class Core {
 	 * Boot a core instance for one plugin.
 	 *
 	 * Required keys: plugin_file, slug, prefix, name, version, text_domain.
-	 * Optional: menu_title, capability, wporg_url, description, icon, tagline.
+	 * Optional: menu_title, capability, wporg_url, description, icon, tagline,
+	 * site_page_url, service_line.
 	 *
 	 * @param array<string,mixed> $args Boot configuration.
 	 * @return Core
@@ -108,12 +109,14 @@ final class Core {
 		}
 
 		$defaults = array(
-			'menu_title'  => '',
-			'capability'  => 'manage_options',
-			'wporg_url'   => '',
-			'description' => '',
-			'icon'        => 'dashicons-admin-tools',
-			'tagline'     => '',
+			'menu_title'    => '',
+			'capability'    => 'manage_options',
+			'wporg_url'     => '',
+			'description'   => '',
+			'icon'          => 'dashicons-admin-tools',
+			'tagline'       => '',
+			'site_page_url' => '',
+			'service_line'  => '',
 		);
 		$args     = array_merge( $defaults, $args );
 		if ( '' === $args['menu_title'] ) {

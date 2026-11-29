@@ -24,3 +24,4 @@
 | 2026-11-26 | Score ring colour by numeric score (90+ / 60–89 / <60), not by presence of critical. | A score of 73 was showing red solely because one critical existed. |
 | 2026-11-26 | `backup_prefix` ignores `wp-content/upgrade` and `wp-content/upgrade-temp-backup` via filterable `iworks_tools_backup_ignore_paths`; empty (0-byte) dirs never match. | WP 6.3+ creates `upgrade-temp-backup` on most sites; flagging it as Critical is a false positive. |
 | 2026-11-29 | Footer links render as a compact action row and core `v1.2.0` merges only after green CI. | The plugin pages need a clearer footer CTA, and this release keeps the shared core merge/tag gate stricter than the plugin PRs. |
+| 2026-11-29 | Footer uses config keys `site_page_url` and `service_line`, text links only, with `utm_campaign=footer`. | Matches the live iworks.ie `/wp-tools/` pages without a dashboard nag; plugins pass the translated service line in their own text domain. |
