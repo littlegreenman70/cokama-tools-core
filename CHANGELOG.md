@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.19 — 2026-11-29
+## 1.2.0 — 2026-11-29
 
 - **Footer:** move the shared footer calls to a compact action row with clear CTA and review buttons.
 

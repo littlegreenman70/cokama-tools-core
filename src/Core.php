@@ -24,7 +24,7 @@ final class Core {
 	 *
 	 * @var string
 	 */
-	const VERSION = '1.2.19';
+	const VERSION = '1.2.0';
 
 	/**
 	 * Plugin configuration.
