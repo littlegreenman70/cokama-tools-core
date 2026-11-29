@@ -16,11 +16,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$iwieo_autoload = __DIR__ . '/vendor-prefixed/autoload.php';
-if ( ! is_readable( $iwieo_autoload ) ) {
+if ( ! is_readable( __DIR__ . '/vendor-prefixed/autoload.php' ) ) {
 	return;
 }
-require_once $iwieo_autoload;
+require_once __DIR__ . '/vendor-prefixed/autoload.php';
 
 require_once __DIR__ . '/src/DummyChecks.php';
 require_once __DIR__ . '/src/CountJob.php';

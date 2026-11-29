@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.19 — 2026-11-29
+
+- **Footer:** move the shared footer calls to a compact action row with clear CTA and review buttons.
+
 ## 1.1.2 — 2026-11-26
 
 - **DeadWeight `backup_prefix`:** ignore WordPress core folders `wp-content/upgrade` and `wp-content/upgrade-temp-backup` (filter `iworks_tools_backup_ignore_paths`); skip empty (0-byte) backup-named folders.

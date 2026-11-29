@@ -2,6 +2,13 @@
 
 Repo path: `/opt/homebrew/var/www/iworks-tools-core`
 
+## v1.2.19 (2026-11-29 Europe/Dublin)
+
+| Fix | Status | Notes |
+|-----|--------|-------|
+| Footer CTA / review actions | done | Shared footer actions render as buttons in a compact row |
+| Merge / tag rule | done | Merge the core PR only after green CI, then tag `v1.2.19` |
+
 ## v1.1.2 (2026-11-26 Europe/Dublin)
 
 | Fix | Status | Notes |
