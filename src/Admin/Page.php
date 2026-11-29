@@ -98,13 +98,14 @@ final class Page {
 		$wporg = (string) $this->core->config( 'wporg_url' );
 
 		echo '<footer class="iwt-page__footer">';
-		echo '<p>' . esc_html( Strings::get( 'need_custom' ) ) . ' ';
-		echo '<a href="' . esc_url( $utm ) . '" rel="noopener noreferrer"><strong>' . esc_html( Strings::get( 'builds_them' ) ) . '</strong></a>';
-		echo '</p>';
+		echo '<div class="iwt-page__footer-actions">';
+		echo '<a class="button button-primary" href="' . esc_url( $utm ) . '" rel="noopener noreferrer">' . esc_html( Strings::get( 'builds_them' ) ) . '</a>';
 		if ( '' !== $wporg ) {
 			$reviews = trailingslashit( $wporg ) . 'reviews/#new-post';
-			echo '<p><a href="' . esc_url( $reviews ) . '" rel="noopener noreferrer">' . esc_html( Strings::get( 'rate_plugin' ) ) . '</a></p>';
+			echo '<a class="button" href="' . esc_url( $reviews ) . '" rel="noopener noreferrer">' . esc_html( Strings::get( 'rate_plugin' ) ) . '</a>';
 		}
+		echo '</div>';
+		echo '<p class="iwt-page__footer-note">' . esc_html( Strings::get( 'need_custom' ) ) . '</p>';
 		echo '</footer>';
 	}
 }
