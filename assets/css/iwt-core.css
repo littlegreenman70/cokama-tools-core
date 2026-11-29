@@ -133,26 +133,15 @@
 }
 
 .iwt-page__footer-actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
-	margin: 0 0 8px;
+	margin: 0;
 }
 
 .iwt-page__footer p {
 	margin: 0.25em 0;
 }
 
-.iwt-page__footer-note {
-	margin: 0;
-}
-
 .iwt-page__footer a {
 	color: var(--iwt-muted);
-}
-
-.iwt-page__footer .button {
-	color: inherit;
 }
 
 .iwt-card-grid {

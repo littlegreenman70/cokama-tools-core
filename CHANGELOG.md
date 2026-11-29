@@ -2,7 +2,7 @@
 
 ## 1.2.0 — 2026-11-29
 
-- **Footer:** move the shared footer calls to a compact action row with clear CTA and review buttons.
+- **Footer:** plain text action row with "More free plugins from iWorks →" (listing), optional `service_line` link via `site_page_url`, and "Rate this plugin". Both iWorks.ie links use `utm_source=wp-plugin&utm_medium=<slug>&utm_campaign=footer`.
 
 ## 1.1.2 — 2026-11-26
 

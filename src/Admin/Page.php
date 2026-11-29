@@ -88,24 +88,49 @@ final class Page {
 	}
 
 	/**
-	 * Shared footer with custom-plugin CTA and optional rating link.
+	 * Shared footer: listing link, optional service line, optional rating link.
+	 *
+	 * Uses plugin config keys `site_page_url` and `service_line`. When either is
+	 * missing, the service line is skipped. Both iWorks.ie links carry the
+	 * footer UTM action-row params.
 	 *
 	 * @return void
 	 */
 	private function render_footer() {
-		$slug  = (string) $this->core->config( 'slug' );
-		$utm   = 'https://www.iworks.ie/?utm_source=wp-plugin&utm_medium=' . rawurlencode( $slug );
-		$wporg = (string) $this->core->config( 'wporg_url' );
+		$slug          = (string) $this->core->config( 'slug' );
+		$site_page_url = (string) $this->core->config( 'site_page_url', '' );
+		$service_line  = (string) $this->core->config( 'service_line', '' );
+		$wporg         = (string) $this->core->config( 'wporg_url' );
 
 		echo '<footer class="iwt-page__footer">';
 		echo '<div class="iwt-page__footer-actions">';
-		echo '<a class="button button-primary" href="' . esc_url( $utm ) . '" rel="noopener noreferrer">' . esc_html( Strings::get( 'builds_them' ) ) . '</a>';
+		echo '<p><a href="' . esc_url( $this->with_footer_utm( 'https://iworks.ie/wp-tools/', $slug ) ) . '" rel="noopener noreferrer">' . esc_html( Strings::get( 'more_plugins' ) ) . '</a></p>';
+		if ( '' !== $site_page_url && '' !== $service_line ) {
+			echo '<p><a href="' . esc_url( $this->with_footer_utm( $site_page_url, $slug ) ) . '" rel="noopener noreferrer">' . esc_html( $service_line ) . '</a></p>';
+		}
 		if ( '' !== $wporg ) {
 			$reviews = trailingslashit( $wporg ) . 'reviews/#new-post';
-			echo '<a class="button" href="' . esc_url( $reviews ) . '" rel="noopener noreferrer">' . esc_html( Strings::get( 'rate_plugin' ) ) . '</a>';
+			echo '<p><a href="' . esc_url( $reviews ) . '" rel="noopener noreferrer">' . esc_html( Strings::get( 'rate_plugin' ) ) . '</a></p>';
 		}
 		echo '</div>';
-		echo '<p class="iwt-page__footer-note">' . esc_html( Strings::get( 'need_custom' ) ) . '</p>';
 		echo '</footer>';
+	}
+
+	/**
+	 * Append the shared footer UTM params to an iWorks.ie URL.
+	 *
+	 * @param string $url  Absolute URL.
+	 * @param string $slug Plugin slug used as utm_medium.
+	 * @return string
+	 */
+	private function with_footer_utm( $url, $slug ) {
+		return add_query_arg(
+			array(
+				'utm_source'   => 'wp-plugin',
+				'utm_medium'   => $slug,
+				'utm_campaign' => 'footer',
+			),
+			$url
+		);
 	}
 }

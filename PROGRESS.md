@@ -6,7 +6,7 @@ Repo path: `/opt/homebrew/var/www/iworks-tools-core`
 
 | Fix | Status | Notes |
 |-----|--------|-------|
-| Footer CTA / review actions | done | Shared footer actions render as buttons in a compact row |
+| Footer listing + service line | done | `site_page_url` / `service_line` config keys; UTM footer action row; text links only |
 | Merge / tag rule | done | Merge the core PR only after green CI, then tag `v1.2.0` |
 
 ## v1.1.2 (2026-11-26 Europe/Dublin)
