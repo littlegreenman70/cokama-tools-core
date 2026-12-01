@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.5 (2026-12-01)
+
+- **Footer:** listing link is `https://cokama.com/tools/`. UTM parameters are unchanged.
+
 ## 1.3.4 (2026-12-01)
 
 - **SizeScanner:** when the stack drains, put missing outermost allowed roots back on it (skipping unreadable paths) so a custom content, plugins or uploads dir is still walked after `extras_enqueued` is set. Resolve symlink extra roots instead of dropping them.
