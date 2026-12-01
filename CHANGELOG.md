@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.4 (2026-12-01)
+
+- **SizeScanner:** when the stack drains, put missing outermost allowed roots back on it (skipping unreadable paths) so a custom content, plugins or uploads dir is still walked after `extras_enqueued` is set. Resolve symlink extra roots instead of dropping them.
+
 ## 1.3.3 (2026-12-01)
 
 - **SizeScanner:** keep allowed roots that exist even when `realpath()` fails, use one canonical path as the node key, and put missing outermost roots back on the stack during `step()` so a moved content, plugins or uploads dir is still walked.

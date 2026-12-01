@@ -6,7 +6,7 @@ Each plugin Composer-requires this package and runs [Strauss](https://github.com
 
 - **Requires:** PHP 7.4+, WordPress 6.5+
 - **License:** GPL-2.0-or-later
-- **Version:** 1.3.3 (`Cokama\Core\Core::VERSION`)
+- **Version:** 1.3.4 (`Cokama\Core\Core::VERSION`)
 
 ## Install (consuming plugin)
 

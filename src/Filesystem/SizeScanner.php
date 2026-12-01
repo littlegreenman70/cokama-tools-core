@@ -291,11 +291,16 @@ final class SizeScanner implements Job {
 	 * @param array<string,mixed> $nodes       Directory nodes so far.
 	 * @param array<int,string>   $extra_roots Extra roots to attach at the end.
 	 * @param int                 $estimated   Estimated visits.
+	 * @param array<int,string>   $unread      Unreadable paths already seen.
 	 * @return array{0:array<int,string>,1:array<int,string>,2:int}
 	 */
-	private static function enqueue_missing_outermost( $root, array $stack, array $nodes, array $extra_roots, $estimated ) {
+	private static function enqueue_missing_outermost( $root, array $stack, array $nodes, array $extra_roots, $estimated, array $unread = array() ) {
 		$root_n    = self::canonical( $root );
 		$estimated = (int) $estimated;
+		$skipped   = array();
+		foreach ( $unread as $item ) {
+			$skipped[ self::canonical( (string) $item ) ] = true;
+		}
 		foreach ( self::outermost_allowed_roots() as $candidate ) {
 			$candidate = self::canonical( $candidate );
 			if ( '' === $candidate || $candidate === $root_n ) {
@@ -304,7 +309,9 @@ final class SizeScanner implements Job {
 			if ( ! in_array( $candidate, $extra_roots, true ) ) {
 				$extra_roots[] = $candidate;
 			}
-			if ( isset( $nodes[ $candidate ] ) ) {
+			$resolved = realpath( $candidate );
+			$resolved = false !== $resolved ? self::canonical( $resolved ) : $candidate;
+			if ( isset( $nodes[ $candidate ] ) || isset( $nodes[ $resolved ] ) || isset( $skipped[ $candidate ] ) || isset( $skipped[ $resolved ] ) ) {
 				continue;
 			}
 			$on_stack = false;
@@ -329,31 +336,21 @@ final class SizeScanner implements Job {
 	 * @return array<string,mixed>
 	 */
 	public function step( array $state, $time_budget ) {
-		$deadline    = microtime( true ) + (float) $time_budget;
-		$stack       = isset( $state['stack'] ) && is_array( $state['stack'] ) ? $state['stack'] : array();
-		$nodes       = isset( $state['nodes'] ) && is_array( $state['nodes'] ) ? $state['nodes'] : array();
-		$unread      = isset( $state['unreadable'] ) && is_array( $state['unreadable'] ) ? $state['unreadable'] : array();
-		$unread_n    = isset( $state['unreadable_count'] ) ? (int) $state['unreadable_count'] : count( $unread );
-		$total_b     = isset( $state['total_bytes'] ) ? (int) $state['total_bytes'] : 0;
-		$total_f     = isset( $state['total_files'] ) ? (int) $state['total_files'] : 0;
-		$visited     = isset( $state['visited'] ) ? (int) $state['visited'] : 0;
-		$estimated   = max( 1, isset( $state['estimated'] ) ? (int) $state['estimated'] : 1 );
-		$root        = isset( $state['root'] ) ? (string) $state['root'] : '';
-		$extra_roots = isset( $state['extra_roots'] ) && is_array( $state['extra_roots'] ) ? $state['extra_roots'] : array();
-		$top_files   = isset( $state['top_files'] ) && is_array( $state['top_files'] ) ? $state['top_files'] : array();
-		$dead_files  = isset( $state['dead_files'] ) && is_array( $state['dead_files'] ) ? $state['dead_files'] : array();
-		$dead_over   = isset( $state['dead_files_overflow'] ) ? (int) $state['dead_files_overflow'] : 0;
-		$dead_obytes = isset( $state['dead_files_overflow_bytes'] ) ? (int) $state['dead_files_overflow_bytes'] : 0;
-		if ( ! empty( $state['scan_all_roots'] ) && empty( $state['extras_enqueued'] ) ) {
-			list( $stack, $extra_roots, $estimated ) = self::enqueue_missing_outermost(
-				$root,
-				$stack,
-				$nodes,
-				$extra_roots,
-				$estimated
-			);
-		}
-
+		$deadline     = microtime( true ) + (float) $time_budget;
+		$stack        = isset( $state['stack'] ) && is_array( $state['stack'] ) ? $state['stack'] : array();
+		$nodes        = isset( $state['nodes'] ) && is_array( $state['nodes'] ) ? $state['nodes'] : array();
+		$unread       = isset( $state['unreadable'] ) && is_array( $state['unreadable'] ) ? $state['unreadable'] : array();
+		$unread_n     = isset( $state['unreadable_count'] ) ? (int) $state['unreadable_count'] : count( $unread );
+		$total_b      = isset( $state['total_bytes'] ) ? (int) $state['total_bytes'] : 0;
+		$total_f      = isset( $state['total_files'] ) ? (int) $state['total_files'] : 0;
+		$visited      = isset( $state['visited'] ) ? (int) $state['visited'] : 0;
+		$estimated    = max( 1, isset( $state['estimated'] ) ? (int) $state['estimated'] : 1 );
+		$root         = isset( $state['root'] ) ? (string) $state['root'] : '';
+		$extra_roots  = isset( $state['extra_roots'] ) && is_array( $state['extra_roots'] ) ? $state['extra_roots'] : array();
+		$top_files    = isset( $state['top_files'] ) && is_array( $state['top_files'] ) ? $state['top_files'] : array();
+		$dead_files   = isset( $state['dead_files'] ) && is_array( $state['dead_files'] ) ? $state['dead_files'] : array();
+		$dead_over    = isset( $state['dead_files_overflow'] ) ? (int) $state['dead_files_overflow'] : 0;
+		$dead_obytes  = isset( $state['dead_files_overflow_bytes'] ) ? (int) $state['dead_files_overflow_bytes'] : 0;
 		$max_per_step = PHP_INT_MAX;
 		if ( function_exists( 'apply_filters' ) ) {
 			/**
@@ -368,12 +365,35 @@ final class SizeScanner implements Job {
 		}
 		$processed = 0;
 
-		while ( ! empty( $stack ) && $processed < $max_per_step && microtime( true ) < $deadline ) {
+		while ( $processed < $max_per_step && microtime( true ) < $deadline ) {
+			if ( empty( $stack ) && ! empty( $state['scan_all_roots'] ) ) {
+				list( $stack, $extra_roots, $estimated ) = self::enqueue_missing_outermost(
+					$root,
+					$stack,
+					$nodes,
+					$extra_roots,
+					$estimated,
+					$unread
+				);
+			}
+			if ( empty( $stack ) ) {
+				break;
+			}
 			$path = self::canonical( (string) array_pop( $stack ) );
 			++$visited;
 			++$processed;
 
 			if ( is_link( $path ) ) {
+				$resolved = realpath( $path );
+				if ( false !== $resolved && is_dir( $resolved ) ) {
+					$resolved = self::canonical( $resolved );
+					if ( $resolved !== $path && ! isset( $nodes[ $resolved ] ) ) {
+						$stack[] = $resolved;
+						++$estimated;
+					}
+					continue;
+				}
+				list( $unread, $unread_n ) = self::push_unreadable( $unread, $unread_n, $path );
 				continue;
 			}
 

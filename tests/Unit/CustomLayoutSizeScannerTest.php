@@ -111,6 +111,32 @@ final class CustomLayoutSizeScannerTest extends TestCase {
 	}
 
 	/**
+	 * step() still walks uploads after extras_enqueued skipped the first rescue.
+	 *
+	 * @return void
+	 */
+	public function test_step_rescues_extra_roots_after_extras_enqueued() {
+		$scanner = new SizeScanner();
+		$state   = $scanner->start( array() );
+		$html    = realpath( $this->base . '/html' );
+		$this->assertNotFalse( $html );
+		$state['stack']           = array( str_replace( '\\', '/', $html ) );
+		$state['extra_roots']     = array();
+		$state['estimated']       = 1;
+		$state['extras_enqueued'] = true;
+		$guard                    = 0;
+		while ( empty( $state['done'] ) && $guard < 200 ) {
+			$state = $scanner->step( $state, 2.0 );
+			++$guard;
+		}
+		$this->assertTrue( ! empty( $state['done'] ) );
+		$result  = $scanner->finish( $state );
+		$uploads = realpath( $this->base . '/uploads' );
+		$this->assertNotFalse( $uploads );
+		$this->assertGreaterThanOrEqual( 400, $this->node_bytes( $result['tree'], $uploads ) );
+	}
+
+	/**
 	 * @param array<string,mixed> $tree Tree.
 	 * @return array<int,string>
 	 */
