@@ -103,7 +103,7 @@ final class Page {
 
 		echo '<footer class="iwt-page__footer">';
 		echo '<div class="iwt-page__footer-actions">';
-		echo '<p><a href="' . esc_url( $this->with_footer_utm( 'https://iworks.ie/wp-tools/', $slug ) ) . '" rel="noopener noreferrer">' . esc_html( Strings::get( 'more_plugins' ) ) . '</a></p>';
+		echo '<p><a href="' . esc_url( $this->with_footer_utm( 'https://cokama.com/tools/', $slug ) ) . '" rel="noopener noreferrer">' . esc_html( Strings::get( 'more_plugins' ) ) . '</a></p>';
 		if ( '' !== $site_page_url && '' !== $service_line ) {
 			echo '<p><a href="' . esc_url( $this->with_footer_utm( $site_page_url, $slug ) ) . '" rel="noopener noreferrer">' . esc_html( $service_line ) . '</a></p>';
 		}
