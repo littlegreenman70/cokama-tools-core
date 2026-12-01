@@ -2,6 +2,10 @@
 
 Repo path: `/opt/homebrew/var/www/cokama-tools-core`
 
+## v1.3.1 (2026-12-01 Europe/Dublin)
+
+- `UI::allowed_html()` includes SVG, form controls and `code` for plugin screen `wp_kses()`.
+
 ## v1.3.0 (2026-12-01 Europe/Dublin)
 
 | Fix | Status | Notes |

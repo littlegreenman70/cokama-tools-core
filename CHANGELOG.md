@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 — 2026-12-01
+
+- Expanded `UI::allowed_html()` so plugin screens can pass SVG, form controls and `code` through `wp_kses()`.
+
 ## 1.3.0 — 2026-12-01
 
 - Renamed the library to Cokama Tools Core (`cokama/tools-core`, namespace `Cokama\Core`, hooks `cokama_tools_*`, menu `cokama-tools`).
