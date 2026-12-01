@@ -2,24 +2,39 @@
 /**
  * DeadWeight matcher tests.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Tests\Unit;
+namespace Cokama\Core\Tests\Unit;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;
-use IWorksIE\Core\Filesystem\DeadWeight;
+use Cokama\Core\Filesystem\DeadWeight;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\Core\Filesystem\DeadWeight
+ * @covers \Cokama\Core\Filesystem\DeadWeight
  */
 final class DeadWeightTest extends TestCase {
 
 	protected function setUp(): void {
 		parent::setUp();
 		Monkey\setUp();
+		if ( ! defined( 'WP_CONTENT_DIR' ) ) {
+			define( 'WP_CONTENT_DIR', '/var/www/wp-content' );
+		}
+		if ( ! defined( 'WP_PLUGIN_DIR' ) ) {
+			define( 'WP_PLUGIN_DIR', '/var/www/wp-content/plugins' );
+		}
+		if ( ! defined( 'WPMU_PLUGIN_DIR' ) ) {
+			define( 'WPMU_PLUGIN_DIR', '/var/www/wp-content/mu-plugins' );
+		}
+		Functions\when( 'get_theme_root' )->justReturn( '/var/www/wp-content/themes' );
+		Functions\when( 'wp_normalize_path' )->alias(
+			static function ( $path ) {
+				return str_replace( '\\', '/', (string) $path );
+			}
+		);
 	}
 
 	protected function tearDown(): void {
@@ -78,6 +93,12 @@ final class DeadWeightTest extends TestCase {
 		$this->assertNull( $theme );
 	}
 
+	public function test_backup_prefix_ignores_theme_root_outside_content_dir() {
+		Functions\when( 'get_theme_root' )->justReturn( '/srv/themes' );
+		$theme = DeadWeight::match( '/srv/themes/backup-theme', true, 100 );
+		$this->assertNull( $theme );
+	}
+
 	public function test_backup_prefix_ignores_core_upgrade_folders() {
 		$empty = DeadWeight::match( '/var/www/wp-content/upgrade-temp-backup', true, 0 );
 		$this->assertNull( $empty );
@@ -100,7 +121,7 @@ final class DeadWeightTest extends TestCase {
 	public function test_backup_ignore_paths_filter() {
 		Functions\when( 'apply_filters' )->alias(
 			static function ( $tag, $value ) {
-				if ( 'iworks_tools_backup_ignore_paths' === $tag && is_array( $value ) ) {
+				if ( 'cokama_tools_backup_ignore_paths' === $tag && is_array( $value ) ) {
 					$value[] = 'wp-content/custom-ignore';
 				}
 				return $value;

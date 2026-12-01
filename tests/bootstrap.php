@@ -2,7 +2,7 @@
 /**
  * PHPUnit bootstrap.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
 $iwt_root = dirname( __DIR__ );
@@ -28,8 +28,8 @@ if ( 'integration' === $iwt_suite ) {
 	tests_add_filter(
 		'muplugins_loaded',
 		static function () use ( $iwt_root ) {
-			$iwt_one = $iwt_root . '/examples/iworksie-example-one/iworksie-example-one.php';
-			$iwt_two = $iwt_root . '/examples/iworksie-example-two/iworksie-example-two.php';
+			$iwt_one = $iwt_root . '/examples/cokama-example-one/cokama-example-one.php';
+			$iwt_two = $iwt_root . '/examples/cokama-example-two/cokama-example-two.php';
 			if ( is_readable( $iwt_one ) ) {
 				require $iwt_one;
 			}

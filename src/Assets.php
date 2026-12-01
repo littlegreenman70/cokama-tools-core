@@ -2,10 +2,10 @@
 /**
  * CSS/JS registration for core screens.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core;
+namespace Cokama\Core;
 
 /**
  * Registers and enqueues core assets only on suite screens belonging to this plugin / overview.
@@ -174,7 +174,7 @@ final class Assets {
 			return;
 		}
 		self::$notice_printed = true;
-		echo UI::notice( 'error', Strings::get( 'assets_failed' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- UI::notice escapes.
+		echo wp_kses( UI::notice( 'error', Strings::get( 'assets_failed' ) ), UI::allowed_html() );
 	}
 
 	/**
@@ -192,7 +192,7 @@ final class Assets {
 	 * @return string Trailing-slash URL or empty string.
 	 */
 	private function asset_url() {
-		$filtered = apply_filters( 'iworks_tools_core_asset_url', '', $this->core );
+		$filtered = apply_filters( 'cokama_tools_core_asset_url', '', $this->core );
 		if ( is_string( $filtered ) && '' !== $filtered ) {
 			return trailingslashit( $filtered );
 		}
@@ -219,7 +219,7 @@ final class Assets {
 
 		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 			error_log( // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-				'iWorks Tools: could not resolve asset URL. Tried: ' . implode( ', ', $tried )
+				'Cokama Tools: could not resolve asset URL. Tried: ' . implode( ', ', $tried )
 			);
 		}
 
@@ -236,7 +236,7 @@ final class Assets {
 		$plugin_dir = dirname( $plugin_file );
 		$dirs       = array(
 			$this->root,
-			$plugin_dir . '/vendor-prefixed/iworksie/tools-core',
+			$plugin_dir . '/vendor-prefixed/cokama/tools-core',
 			$plugin_dir . '/vendor-prefixed',
 		);
 		$out        = array();

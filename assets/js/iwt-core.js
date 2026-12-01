@@ -1,5 +1,5 @@
 /**
- * iWorks Tools core admin JS (vanilla).
+ * Cokama Tools core admin JS (vanilla).
  */
 (function () {
 	'use strict';
@@ -339,7 +339,7 @@
 
 	function runChecks() {
 		var list = document.querySelector('[data-iwt-results]');
-		var button = document.querySelector('[data-iwt-run-checks], [data-iwiehc-run-checks]');
+		var button = document.querySelector('[data-iwt-run-checks], [data-cokama_hc-run-checks]');
 		var empty = document.querySelector('[data-iwt-empty]');
 		var summaryWrap = document.querySelector('[data-iwt-summary-wrap]');
 		if (!list || !cfg.checks || !cfg.checks.length) {

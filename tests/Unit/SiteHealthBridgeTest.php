@@ -2,21 +2,21 @@
 /**
  * Site Health bridge badge labelling.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Tests\Unit;
+namespace Cokama\Core\Tests\Unit;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;
-use IWorksIE\Core\Checks\Check;
-use IWorksIE\Core\Checks\Registry;
-use IWorksIE\Core\Checks\Result;
-use IWorksIE\Core\Checks\SiteHealthBridge;
+use Cokama\Core\Checks\Check;
+use Cokama\Core\Checks\Registry;
+use Cokama\Core\Checks\Result;
+use Cokama\Core\Checks\SiteHealthBridge;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\Core\Checks\SiteHealthBridge
+ * @covers \Cokama\Core\Checks\SiteHealthBridge
  */
 final class SiteHealthBridgeTest extends TestCase {
 
@@ -49,7 +49,7 @@ final class SiteHealthBridgeTest extends TestCase {
 
 		$registry = new Registry();
 		$registry->add( $check );
-		$bridge = new SiteHealthBridge( $registry, array( 'demo' ), 'iWorks.ie Health Check' );
+		$bridge = new SiteHealthBridge( $registry, array( 'demo' ), 'Cokama Health Check' );
 
 		$ref    = new \ReflectionClass( $bridge );
 		$method = $ref->getMethod( 'format_test_result' );
@@ -57,7 +57,7 @@ final class SiteHealthBridgeTest extends TestCase {
 		$out = $method->invoke( $bridge, $check );
 
 		$this->assertSame( 'critical', $out['status'] );
-		$this->assertSame( 'iWorks.ie Health Check', $out['badge']['label'] );
+		$this->assertSame( 'Cokama Health Check', $out['badge']['label'] );
 		$this->assertSame( 'blue', $out['badge']['color'] );
 	}
 }

@@ -2,18 +2,18 @@
 /**
  * Checks registry tests.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Tests\Unit;
+namespace Cokama\Core\Tests\Unit;
 
-use IWorksIE\Core\Checks\Check;
-use IWorksIE\Core\Checks\Registry;
-use IWorksIE\Core\Checks\Result;
+use Cokama\Core\Checks\Check;
+use Cokama\Core\Checks\Registry;
+use Cokama\Core\Checks\Result;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\Core\Checks\Registry
+ * @covers \Cokama\Core\Checks\Registry
  */
 final class ChecksRegistryTest extends TestCase {
 

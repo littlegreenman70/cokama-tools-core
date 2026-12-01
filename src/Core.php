@@ -1,18 +1,18 @@
 <?php
 /**
- * Entry point for the iWorks Tools core library.
+ * Entry point for the Cokama Tools core library.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core;
+namespace Cokama\Core;
 
-use IWorksIE\Core\Admin\Menu;
-use IWorksIE\Core\Admin\Page;
-use IWorksIE\Core\Checks\Registry as ChecksRegistry;
-use IWorksIE\Core\Checks\Runner as ChecksRunner;
-use IWorksIE\Core\Jobs\Manager as JobsManager;
-use IWorksIE\Core\Suite\Registry as SuiteRegistry;
+use Cokama\Core\Admin\Menu;
+use Cokama\Core\Admin\Page;
+use Cokama\Core\Checks\Registry as ChecksRegistry;
+use Cokama\Core\Checks\Runner as ChecksRunner;
+use Cokama\Core\Jobs\Manager as JobsManager;
+use Cokama\Core\Suite\Registry as SuiteRegistry;
 
 /**
  * Boots and holds one plugin's core instance.
@@ -24,7 +24,7 @@ final class Core {
 	 *
 	 * @var string
 	 */
-	const VERSION = '1.2.0';
+	const VERSION = '1.3.0';
 
 	/**
 	 * Plugin configuration.
@@ -234,11 +234,11 @@ final class Core {
 	 */
 	public function is_our_screen( $hook ) {
 		$slug   = (string) $this->config( 'slug' );
-		$prefix = 'iworks-tools_page_';
+		$prefix = 'cokama-tools_page_';
 		if ( false !== strpos( (string) $hook, $prefix . $slug ) ) {
 			return true;
 		}
-		if ( 'toplevel_page_iworks-tools' === $hook ) {
+		if ( 'toplevel_page_cokama-tools' === $hook ) {
 			return true;
 		}
 		return false;

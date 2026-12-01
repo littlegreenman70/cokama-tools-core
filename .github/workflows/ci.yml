@@ -60,7 +60,7 @@ jobs:
         image: mysql:8.0
         env:
           MYSQL_ALLOW_EMPTY_PASSWORD: yes
-          MYSQL_DATABASE: iworks_tests
+          MYSQL_DATABASE: cokama_tests
         ports:
           - 3306:3306
         options: >-
@@ -87,11 +87,11 @@ jobs:
 
       - name: Build example plugins
         run: |
-          composer install --no-interaction --prefer-dist --working-dir=examples/iworksie-example-one
-          composer install --no-interaction --prefer-dist --working-dir=examples/iworksie-example-two
+          composer install --no-interaction --prefer-dist --working-dir=examples/cokama-example-one
+          composer install --no-interaction --prefer-dist --working-dir=examples/cokama-example-two
 
       - name: Install WP test suite
-        run: bash bin/install-wp-tests.sh iworks_tests root '' 127.0.0.1 latest
+        run: bash bin/install-wp-tests.sh cokama_tests root '' 127.0.0.1 latest
 
       - name: Integration tests
         env:
@@ -113,10 +113,10 @@ jobs:
           tools: composer:v2
 
       - name: Build example-one
-        run: composer install --no-interaction --prefer-dist --working-dir=examples/iworksie-example-one
+        run: composer install --no-interaction --prefer-dist --working-dir=examples/cokama-example-one
 
       - name: Plugin Check
         uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: './examples/iworksie-example-one'
+          build-dir: './examples/cokama-example-one'
           exclude-directories: 'vendor,vendor-prefixed/composer'

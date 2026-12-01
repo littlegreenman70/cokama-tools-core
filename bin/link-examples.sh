@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SITE="${IWORKS_WP_ROOT:-/opt/homebrew/var/www/www.iworks.new}"
+SITE="${COKAMA_WP_ROOT:-/opt/homebrew/var/www/www.iworks.new}"
 PLUGINS="${SITE}/wp-content/plugins"
 
 if [[ ! -d "${PLUGINS}" ]]; then
@@ -11,7 +11,7 @@ if [[ ! -d "${PLUGINS}" ]]; then
 	exit 1
 fi
 
-for name in iworksie-example-one iworksie-example-two; do
+for name in cokama-example-one cokama-example-two; do
 	src="${ROOT}/examples/${name}"
 	dst="${PLUGINS}/${name}"
 	if [[ -L "${dst}" || -e "${dst}" ]]; then

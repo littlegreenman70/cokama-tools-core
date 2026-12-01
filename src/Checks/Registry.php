@@ -2,10 +2,10 @@
 /**
  * Registry of checks for one plugin.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Checks;
+namespace Cokama\Core\Checks;
 
 /**
  * Holds Check instances.

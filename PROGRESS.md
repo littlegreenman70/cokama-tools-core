@@ -1,6 +1,14 @@
 # Progress
 
-Repo path: `/opt/homebrew/var/www/iworks-tools-core`
+Repo path: `/opt/homebrew/var/www/cokama-tools-core`
+
+## v1.3.0 (2026-12-01 Europe/Dublin)
+
+| Fix | Status | Notes |
+|-----|--------|-------|
+| Rename to Cokama Tools Core | done | Package `cokama/tools-core`, namespace `Cokama\Core`, hooks `cokama_tools_*`, menu `cokama-tools` |
+| Path APIs | done | `WP_CONTENT_DIR`, `WP_PLUGIN_DIR`, `WPMU_PLUGIN_DIR`, `get_theme_root()`, `wp_upload_dir()` |
+| Escaping | done | UI fragments through `wp_kses()`; markdown download keep as text/markdown |
 
 ## v1.2.0 (2026-11-29 Europe/Dublin)
 

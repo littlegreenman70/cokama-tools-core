@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="iWorks Tools Core">
-	<description>WordPress Coding Standards for iworks-tools-core (PSR-4 library).</description>
+<ruleset name="Cokama Tools Core">
+	<description>WordPress Coding Standards for cokama-tools-core (PSR-4 library).</description>
 
 	<file>src</file>
 	<file>examples</file>
@@ -32,10 +32,10 @@
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="IWorksIE"/>
-				<element value="iworks_tools"/>
-				<element value="iwieo"/>
-				<element value="iwiet"/>
+				<element value="Cokama"/>
+				<element value="cokama_tools"/>
+				<element value="cokama_eo"/>
+				<element value="cokama_et"/>
 			</property>
 		</properties>
 	</rule>

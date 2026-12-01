@@ -4,7 +4,7 @@
  * next minor version above the real Core::VERSION so menu election still proves
  * "higher version wins".
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
 $core_file = dirname( __DIR__ ) . '/src/Core.php';

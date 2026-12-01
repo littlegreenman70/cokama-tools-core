@@ -2,12 +2,12 @@
 /**
  * Plain-text / Markdown report builder and download handler.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core;
+namespace Cokama\Core;
 
-use IWorksIE\Core\Checks\Result;
+use Cokama\Core\Checks\Result;
 
 /**
  * Builds Markdown reports and handles secure downloads.
@@ -137,7 +137,7 @@ final class Report {
 		nocache_headers();
 		header( 'Content-Type: text/markdown; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
-		echo $raw; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- file download body.
+		echo $raw; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Markdown download (Content-Type: text/markdown), not HTML.
 		exit;
 	}
 

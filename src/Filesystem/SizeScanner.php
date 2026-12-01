@@ -2,13 +2,13 @@
 /**
  * Iterative directory size scanner as a resumable Job.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Filesystem;
+namespace Cokama\Core\Filesystem;
 
-use IWorksIE\Core\Jobs\Job;
-use IWorksIE\Core\Strings;
+use Cokama\Core\Jobs\Job;
+use Cokama\Core\Strings;
 
 /**
  * Walks a filesystem tree without recursion or symlink following.
@@ -136,7 +136,7 @@ final class SizeScanner implements Job {
 	}
 
 	/**
-	 * Allowed scan roots. Filterable via `iworks_tools_scan_roots`.
+	 * Allowed scan roots. Filterable via `cokama_tools_scan_roots`.
 	 *
 	 * @return array<int,string>
 	 */
@@ -148,11 +148,26 @@ final class SizeScanner implements Job {
 		if ( defined( 'WP_CONTENT_DIR' ) ) {
 			$roots[] = (string) WP_CONTENT_DIR;
 		}
+		if ( defined( 'WP_PLUGIN_DIR' ) ) {
+			$roots[] = (string) WP_PLUGIN_DIR;
+		}
+		if ( defined( 'WPMU_PLUGIN_DIR' ) ) {
+			$roots[] = (string) WPMU_PLUGIN_DIR;
+		}
+		if ( function_exists( 'get_theme_root' ) ) {
+			$roots[] = (string) get_theme_root();
+		}
+		if ( function_exists( 'wp_upload_dir' ) ) {
+			$uploads = wp_upload_dir();
+			if ( is_array( $uploads ) && ! empty( $uploads['basedir'] ) ) {
+				$roots[] = (string) $uploads['basedir'];
+			}
+		}
 		if ( empty( $roots ) ) {
 			$roots[] = getcwd();
 		}
 		if ( function_exists( 'apply_filters' ) ) {
-			$filtered = apply_filters( 'iworks_tools_scan_roots', $roots );
+			$filtered = apply_filters( 'cokama_tools_scan_roots', $roots );
 			if ( is_array( $filtered ) && ! empty( $filtered ) ) {
 				$roots = $filtered;
 			}
@@ -205,7 +220,7 @@ final class SizeScanner implements Job {
 			 *
 			 * @param int $max Max entries (default unlimited).
 			 */
-			$max_per_step = (int) apply_filters( 'iworks_tools_size_scanner_max_per_step', $max_per_step );
+			$max_per_step = (int) apply_filters( 'cokama_tools_size_scanner_max_per_step', $max_per_step );
 			if ( $max_per_step < 1 ) {
 				$max_per_step = 1;
 			}

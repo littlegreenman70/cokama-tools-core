@@ -4,7 +4,7 @@
  *
  * Usage: php bin/copy-core-assets.php vendor-prefixed
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
 $target = isset( $argv[1] ) ? $argv[1] : 'vendor-prefixed';

@@ -2,10 +2,10 @@
 /**
  * Optional bridge from suite checks into core Site Health.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Checks;
+namespace Cokama\Core\Checks;
 
 /**
  * Exposes selected checks as Site Health direct tests and debug info.
@@ -68,7 +68,7 @@ final class SiteHealthBridge {
 			if ( null === $check ) {
 				continue;
 			}
-			$tests['direct'][ 'iworks_tools_' . $id ] = array(
+			$tests['direct'][ 'cokama_tools_' . $id ] = array(
 				'label' => ( '' !== $this->label_prefix ? $this->label_prefix . ': ' : '' ) . $check->label(),
 				'test'  => function () use ( $check ) {
 					return $this->format_test_result( $check );
@@ -97,7 +97,7 @@ final class SiteHealthBridge {
 		);
 		$status = isset( $map[ $result->status() ] ) ? $map[ $result->status() ] : 'recommended';
 
-		$badge_label = '' !== $this->label_prefix ? $this->label_prefix : 'iWorks Tools';
+		$badge_label = '' !== $this->label_prefix ? $this->label_prefix : 'Cokama Tools';
 
 		return array(
 			'label'       => $result->label(),
@@ -109,7 +109,7 @@ final class SiteHealthBridge {
 			),
 			'description' => '<p>' . esc_html( $result->description() ) . '</p>',
 			'actions'     => '',
-			'test'        => 'iworks_tools_' . $check->id(),
+			'test'        => 'cokama_tools_' . $check->id(),
 		);
 	}
 
@@ -138,8 +138,8 @@ final class SiteHealthBridge {
 				'value' => $value,
 			);
 		}
-		$info['iworks-tools'] = array(
-			'label'  => '' !== $this->label_prefix ? $this->label_prefix : 'iWorks Tools',
+		$info['cokama-tools'] = array(
+			'label'  => '' !== $this->label_prefix ? $this->label_prefix : 'Cokama Tools',
 			'fields' => $fields,
 		);
 		return $info;

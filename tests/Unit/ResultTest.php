@@ -2,16 +2,16 @@
 /**
  * Result unit tests.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Tests\Unit;
+namespace Cokama\Core\Tests\Unit;
 
-use IWorksIE\Core\Checks\Result;
+use Cokama\Core\Checks\Result;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\Core\Checks\Result
+ * @covers \Cokama\Core\Checks\Result
  */
 final class ResultTest extends TestCase {
 

@@ -2,10 +2,10 @@
 /**
  * Integration: AJAX check endpoint auth.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Tests\Integration;
+namespace Cokama\Core\Tests\Integration;
 
 use WP_Ajax_UnitTestCase;
 use WPAjaxDieStopException;
@@ -24,7 +24,7 @@ final class AjaxCheckAuthTest extends WP_Ajax_UnitTestCase {
 		$_REQUEST['nonce'] = 'bad';
 
 		try {
-			$this->_handleAjax( 'iwieo_run_check' );
+			$this->_handleAjax( 'cokama_eo_run_check' );
 			$this->fail( 'Expected nonce failure' );
 		} catch ( WPAjaxDieStopException $e ) {
 			$this->assertNotEmpty( $e->getMessage() );
@@ -37,12 +37,12 @@ final class AjaxCheckAuthTest extends WP_Ajax_UnitTestCase {
 		$user = self::factory()->user->create( array( 'role' => 'subscriber' ) );
 		wp_set_current_user( $user );
 
-		$_POST['nonce']    = wp_create_nonce( 'iwieo_checks' );
+		$_POST['nonce']    = wp_create_nonce( 'cokama_eo_checks' );
 		$_REQUEST['nonce'] = $_POST['nonce'];
 		$_POST['check_id'] = 'example_one_good';
 
 		try {
-			$this->_handleAjax( 'iwieo_run_check' );
+			$this->_handleAjax( 'cokama_eo_run_check' );
 			$response = json_decode( $this->_last_response, true );
 			if ( is_array( $response ) ) {
 				$this->assertFalse( ! empty( $response['success'] ) );

@@ -2,10 +2,10 @@
 /**
  * Immutable check result.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Checks;
+namespace Cokama\Core\Checks;
 
 /**
  * Value object for a check outcome.

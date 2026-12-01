@@ -1,16 +1,16 @@
 <?php
 /**
- * Submenu registration under the shared iWorks Tools menu.
+ * Submenu registration under the shared Cokama Tools menu.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Admin;
+namespace Cokama\Core\Admin;
 
-use IWorksIE\Core\Core;
+use Cokama\Core\Core;
 
 /**
- * Registers plugin submenu pages under `iworks-tools`.
+ * Registers plugin submenu pages under `cokama-tools`.
  */
 final class Menu {
 
@@ -35,7 +35,7 @@ final class Menu {
 	}
 
 	/**
-	 * Queue a submenu page under iworks-tools.
+	 * Queue a submenu page under cokama-tools.
 	 *
 	 * @param string   $page_title Browser / heading title.
 	 * @param string   $menu_title Sidebar label.
@@ -61,7 +61,7 @@ final class Menu {
 		$cap = (string) $this->core->config( 'capability' );
 		foreach ( $this->pending as $item ) {
 			add_submenu_page(
-				'iworks-tools',
+				'cokama-tools',
 				$item['page_title'],
 				$item['menu_title'],
 				$cap,
@@ -72,12 +72,12 @@ final class Menu {
 
 		// Ensure the first submenu label reads "Overview" (owner already added it).
 		global $submenu;
-		if ( isset( $submenu['iworks-tools'] ) && is_array( $submenu['iworks-tools'] ) ) {
-			foreach ( $submenu['iworks-tools'] as $index => $entry ) {
-				if ( isset( $entry[2] ) && 'iworks-tools' === $entry[2] && isset( $entry[0] ) ) {
+		if ( isset( $submenu['cokama-tools'] ) && is_array( $submenu['cokama-tools'] ) ) {
+			foreach ( $submenu['cokama-tools'] as $index => $entry ) {
+				if ( isset( $entry[2] ) && 'cokama-tools' === $entry[2] && isset( $entry[0] ) ) {
 					// Leave as Overview from register_top_menu; remove accidental duplicates.
-					if ( $index > 0 && 'iworks-tools' === $entry[2] ) {
-						unset( $submenu['iworks-tools'][ $index ] );
+					if ( $index > 0 && 'cokama-tools' === $entry[2] ) {
+						unset( $submenu['cokama-tools'][ $index ] );
 					}
 				}
 			}

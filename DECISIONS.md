@@ -2,6 +2,9 @@
 
 | Date (Europe/Dublin) | Decision | Reason |
 |----------------------|----------|--------|
+| 2026-12-01 | Rename the library to Cokama Tools Core and bump to 1.3.0. | wordpress.org pending review: iWorks.ie overlaps another publisher. |
+| 2026-12-01 | Keep CSS class prefix `iwt-`. | It is not the old publisher brand and is not in the reviewer grep. |
+| 2026-12-01 | Markdown report download is not HTML-escaped. | `Content-Type: text/markdown`; escaping would break the file. |
 | 2026-11-26 | Place repo at `/opt/homebrew/var/www/iworks-tools-core` (sibling of `www.iworks.new`) | Sensible local tools location next to the WordPress test bed. |
 | 2026-11-26 | i18n: `Core::boot()` requires `text_domain`; `Strings::get()` calls `translate( $english, $text_domain )`. Default catalogue keys wrap English via `__()` with placeholder domain `iworks-tools-core` only as the source string table. Plugins must scan `vendor-prefixed/` with `wp i18n make-pot`. | Strauss cannot rewrite text domains; Plugin Check needs real domains on the plugin; simplest approach that keeps core domain-agnostic. |
 | 2026-11-26 | Disable PHPCS `WordPress.WP.I18n` for the whole ruleset (src is the only shipped PHP). | Core cannot own a text domain; Strings centralises translation. |

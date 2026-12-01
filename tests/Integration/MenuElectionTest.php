@@ -2,10 +2,10 @@
 /**
  * Integration: menu ownership with both example plugins.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Tests\Integration;
+namespace Cokama\Core\Tests\Integration;
 
 use WP_UnitTestCase;
 
@@ -24,20 +24,20 @@ final class MenuElectionTest extends WP_UnitTestCase {
 		global $menu, $submenu;
 		$found = 0;
 		foreach ( (array) $menu as $item ) {
-			if ( isset( $item[2] ) && 'iworks-tools' === $item[2] ) {
+			if ( isset( $item[2] ) && 'cokama-tools' === $item[2] ) {
 				++$found;
 			}
 		}
-		$this->assertSame( 1, $found, 'Exactly one iworks-tools top-level menu' );
-		$this->assertSame( 'iworksie-example-two', $GLOBALS['iworks_tools_menu_owner'] ?? '' );
+		$this->assertSame( 1, $found, 'Exactly one cokama-tools top-level menu' );
+		$this->assertSame( 'cokama-example-two', $GLOBALS['cokama_tools_menu_owner'] ?? '' );
 
-		$this->assertArrayHasKey( 'iworks-tools', $submenu );
+		$this->assertArrayHasKey( 'cokama-tools', $submenu );
 		$slugs = array();
-		foreach ( $submenu['iworks-tools'] as $entry ) {
+		foreach ( $submenu['cokama-tools'] as $entry ) {
 			$slugs[] = $entry[2];
 		}
-		$this->assertContains( 'iworks-tools', $slugs );
-		$this->assertContains( 'iworksie-example-one', $slugs );
-		$this->assertContains( 'iworksie-example-two', $slugs );
+		$this->assertContains( 'cokama-tools', $slugs );
+		$this->assertContains( 'cokama-example-one', $slugs );
+		$this->assertContains( 'cokama-example-two', $slugs );
 	}
 }

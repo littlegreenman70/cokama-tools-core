@@ -2,10 +2,10 @@
 /**
  * Central catalogue of core user-facing strings.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core;
+namespace Cokama\Core;
 
 /**
  * Provides translated strings using the consuming plugin's text domain.
@@ -17,7 +17,7 @@ final class Strings {
 	 *
 	 * @var string
 	 */
-	private static $text_domain = 'iworks-tools-core';
+	private static $text_domain = 'cokama-tools-core';
 
 	/**
 	 * Set the text domain used for translations.
@@ -76,11 +76,11 @@ final class Strings {
 	 */
 	private static function catalogue() {
 		return array(
-			'menu_title'          => 'iWorks Tools',
+			'menu_title'          => 'Cokama Tools',
 			'overview'            => 'Overview',
 			'open'                => 'Open',
-			'more_tools'          => 'More free tools from iWorks.ie',
-			'more_plugins'        => 'More free plugins from iWorks →',
+			'more_tools'          => 'More free Cokama plugins by iWorks Ireland',
+			'more_plugins'        => 'More free Cokama plugins by iWorks Ireland →',
 			'rate_plugin'         => 'Rate this plugin',
 			'status_good'         => 'Good',
 			'status_recommended'  => 'Recommended',
@@ -101,7 +101,7 @@ final class Strings {
 			'job_cancelled'       => 'Cancelled',
 			'job_done'            => 'Done',
 			'check_failed'        => 'Check failed: {message}',
-			'no_plugins'          => 'No iWorks Tools plugins are active yet.',
+			'no_plugins'          => 'No Cokama Tools plugins are active yet.',
 			'version_label'       => 'Version {version}',
 			'unreadable_dir'      => 'Directory could not be read',
 			'dead_weight_backup'  => 'Looks like a backup folder that may not belong in production.',
@@ -114,7 +114,7 @@ final class Strings {
 			'progress_label'      => 'Progress',
 			'results_region'      => 'Check results',
 			'summary_label'       => 'Health summary',
-			'installed_plugins'   => 'Installed iWorks Tools plugins',
+			'installed_plugins'   => 'Installed Cokama Tools plugins',
 			'plugin_version'      => 'v{version}',
 			'scan_starting'       => 'Starting scan…',
 			'scanning'            => 'Scanning…',
@@ -125,7 +125,7 @@ final class Strings {
 			'invalid_nonce'       => 'Invalid nonce.',
 			'not_allowed'         => 'Sorry, you are not allowed to access this page.',
 			'no_report'           => 'No report data.',
-			'assets_failed'       => 'iWorks Tools styles could not be loaded; please reinstall the plugin',
+			'assets_failed'       => 'Cokama Tools styles could not be loaded; please reinstall the plugin',
 			'empty_title'         => 'Run your first health check',
 			'empty_body'          => 'Takes about 10 seconds and changes nothing on your site.',
 			'run_first'           => 'Run checks',

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 — 2026-12-01
+
+- Renamed the library to Cokama Tools Core (`cokama/tools-core`, namespace `Cokama\Core`, hooks `cokama_tools_*`, menu `cokama-tools`).
+- Disk helpers use `WP_CONTENT_DIR`, `WP_PLUGIN_DIR`, `WPMU_PLUGIN_DIR`, `get_theme_root()` and `wp_upload_dir()` instead of hardcoded `wp-content` folder names.
+- Admin UI fragments are printed through `wp_kses()` with an explicit allowed list.
+
 ## 1.2.0 — 2026-11-29
 
 - **Footer:** plain text action row with "More free plugins from iWorks →" (listing), optional `service_line` link via `site_page_url`, and "Rate this plugin". Both iWorks.ie links use `utm_source=wp-plugin&utm_medium=<slug>&utm_campaign=footer`.

@@ -2,7 +2,7 @@
 /**
  * PHPStan bootstrap stubs for constants.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

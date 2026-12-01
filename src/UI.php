@@ -2,12 +2,12 @@
 /**
  * Escaped HTML render helpers for admin UI.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core;
+namespace Cokama\Core;
 
-use IWorksIE\Core\Checks\Result;
+use Cokama\Core\Checks\Result;
 
 /**
  * Static UI helpers. All output is escaped.
@@ -300,5 +300,62 @@ final class UI {
 		$allowed = array( 'success', 'warning', 'error', 'info' );
 		$type    = in_array( $type, $allowed, true ) ? $type : 'info';
 		return '<div class="notice notice-' . esc_attr( $type ) . ' is-dismissible iwt-notice"><p>' . esc_html( $message ) . '</p></div>';
+	}
+
+	/**
+	 * Allowed HTML for echoing UI fragments.
+	 *
+	 * @return array<string,array<string,bool>>
+	 */
+	public static function allowed_html() {
+		$attr = array(
+			'class'               => true,
+			'id'                  => true,
+			'role'                => true,
+			'hidden'              => true,
+			'style'               => true,
+			'title'               => true,
+			'type'                => true,
+			'href'                => true,
+			'scope'               => true,
+			'colspan'             => true,
+			'aria-hidden'         => true,
+			'aria-label'          => true,
+			'aria-live'           => true,
+			'aria-expanded'       => true,
+			'aria-controls'       => true,
+			'aria-current'        => true,
+			'aria-valuemin'       => true,
+			'aria-valuemax'       => true,
+			'aria-valuenow'       => true,
+			'data-iwt-empty'      => true,
+			'data-iwt-run-checks' => true,
+			'data-iwt-summary'    => true,
+			'data-score'          => true,
+			'data-iwt-filter'     => true,
+			'data-count'          => true,
+			'data-iwt-progress'   => true,
+			'data-iwt-copy'       => true,
+			'data-status'         => true,
+		);
+		return array(
+			'div'     => $attr,
+			'span'    => $attr,
+			'p'       => $attr,
+			'h2'      => $attr,
+			'h3'      => $attr,
+			'h4'      => $attr,
+			'ul'      => $attr,
+			'li'      => $attr,
+			'a'       => $attr,
+			'button'  => $attr,
+			'article' => $attr,
+			'table'   => $attr,
+			'thead'   => $attr,
+			'tbody'   => $attr,
+			'tr'      => $attr,
+			'th'      => $attr,
+			'td'      => $attr,
+		);
 	}
 }

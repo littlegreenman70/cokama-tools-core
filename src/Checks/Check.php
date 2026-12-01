@@ -2,10 +2,10 @@
 /**
  * Check interface.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Checks;
+namespace Cokama\Core\Checks;
 
 /**
  * A single health / diagnostic check.
