@@ -59,10 +59,40 @@ final class SizeScanner implements Job {
 	 */
 	public function start( array $params ) {
 		$requested = isset( $params['root'] ) ? (string) $params['root'] : '';
-		$root      = self::resolve_allowed_root( $requested );
+		$extra     = array();
+		if ( '' !== trim( $requested ) ) {
+			$root  = self::resolve_allowed_root( $requested );
+			$stack = array( $root );
+		} else {
+			$stack = self::outermost_allowed_roots();
+			if ( empty( $stack ) ) {
+				$root  = self::resolve_allowed_root( '' );
+				$stack = array( $root );
+			} else {
+				$root = $stack[0];
+				if ( defined( 'ABSPATH' ) ) {
+					$abs = realpath( (string) ABSPATH );
+					if ( false !== $abs ) {
+						$abs_n = self::norm( rtrim( $abs, '/\\' ) );
+						foreach ( $stack as $candidate ) {
+							if ( $candidate === $abs_n ) {
+								$root = $candidate;
+								break;
+							}
+						}
+					}
+				}
+				foreach ( $stack as $candidate ) {
+					if ( $candidate !== $root ) {
+						$extra[] = $candidate;
+					}
+				}
+			}
+		}
 		return array(
 			'root'                      => $root,
-			'stack'                     => array( $root ),
+			'stack'                     => array_values( $stack ),
+			'extra_roots'               => $extra,
 			'done'                      => false,
 			'progress'                  => 0,
 			'message'                   => Strings::get( 'scan_starting' ),
@@ -76,7 +106,7 @@ final class SizeScanner implements Job {
 			'dead_files_overflow'       => 0,
 			'dead_files_overflow_bytes' => 0,
 			'visited'                   => 0,
-			'estimated'                 => 1,
+			'estimated'                 => max( 1, count( $stack ) ),
 		);
 	}
 
@@ -183,6 +213,45 @@ final class SizeScanner implements Job {
 	}
 
 	/**
+	 * Allowed roots that are not nested under another allowed root.
+	 *
+	 * Used when the UI starts a disk scan with no explicit `root`, so uploads,
+	 * plugins and content that live outside ABSPATH are still walked.
+	 *
+	 * @return array<int,string>
+	 */
+	public static function outermost_allowed_roots() {
+		$normed = array();
+		foreach ( self::allowed_roots() as $root ) {
+			$n = self::norm( rtrim( (string) $root, '/\\' ) );
+			if ( '' !== $n ) {
+				$normed[] = $n;
+			}
+		}
+		$normed = array_values( array_unique( $normed ) );
+		usort(
+			$normed,
+			static function ( $a, $b ) {
+				return strlen( $a ) - strlen( $b );
+			}
+		);
+		$out = array();
+		foreach ( $normed as $path ) {
+			$nested = false;
+			foreach ( $out as $parent ) {
+				if ( $path === $parent || 0 === strpos( $path . '/', $parent . '/' ) ) {
+					$nested = true;
+					break;
+				}
+			}
+			if ( ! $nested ) {
+				$out[] = $path;
+			}
+		}
+		return $out;
+	}
+
+	/**
 	 * @param string $path Path.
 	 * @return string
 	 */
@@ -209,6 +278,7 @@ final class SizeScanner implements Job {
 		$visited      = isset( $state['visited'] ) ? (int) $state['visited'] : 0;
 		$estimated    = max( 1, isset( $state['estimated'] ) ? (int) $state['estimated'] : 1 );
 		$root         = isset( $state['root'] ) ? (string) $state['root'] : '';
+		$extra_roots  = isset( $state['extra_roots'] ) && is_array( $state['extra_roots'] ) ? $state['extra_roots'] : array();
 		$top_files    = isset( $state['top_files'] ) && is_array( $state['top_files'] ) ? $state['top_files'] : array();
 		$dead_files   = isset( $state['dead_files'] ) && is_array( $state['dead_files'] ) ? $state['dead_files'] : array();
 		$dead_over    = isset( $state['dead_files_overflow'] ) ? (int) $state['dead_files_overflow'] : 0;
@@ -325,15 +395,27 @@ final class SizeScanner implements Job {
 		$state['progress']                  = $progress;
 		$state['message']                   = $done ? Strings::get( 'scan_complete' ) : Strings::get( 'scanning' );
 		$state['root']                      = $root;
+		$state['extra_roots']               = $extra_roots;
 		$state['top_files']                 = $top_files;
 		$state['dead_files']                = $dead_files;
 		$state['dead_files_overflow']       = $dead_over;
 		$state['dead_files_overflow_bytes'] = $dead_obytes;
 
 		if ( $done ) {
-			$state['tree'] = self::build_tree( $root, $nodes );
+			$tree   = self::build_tree( $root, $nodes );
+			$extras = $extra_roots;
+			if ( ! isset( $tree['children'] ) || ! is_array( $tree['children'] ) ) {
+				$tree['children'] = array();
+			}
+			foreach ( $extras as $extra_root ) {
+				$branch             = self::build_tree( self::norm( (string) $extra_root ), $nodes );
+				$tree['children'][] = $branch;
+				$tree['bytes']     += isset( $branch['bytes'] ) ? (int) $branch['bytes'] : 0;
+				$tree['files']     += isset( $branch['files'] ) ? (int) $branch['files'] : 0;
+			}
+			$state['tree'] = $tree;
 			// Drop working sets from finished state so the option stays small.
-			unset( $state['nodes'], $state['stack'] );
+			unset( $state['nodes'], $state['stack'], $state['extra_roots'] );
 		}
 
 		return $state;

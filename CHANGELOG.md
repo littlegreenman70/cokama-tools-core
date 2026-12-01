@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2 (2026-12-01)
+
+- **SizeScanner:** when no `root` is requested, walk every allowed root that is not nested under another, so uploads, plugins and `WP_CONTENT_DIR` outside ABSPATH appear in the disk tree.
+
 ## 1.3.1 — 2026-12-01
 
 - Expanded `UI::allowed_html()` so plugin screens can pass SVG, form controls and `code` through `wp_kses()`.
