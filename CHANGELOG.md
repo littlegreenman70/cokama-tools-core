@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.3 (2026-12-01)
+
+- **SizeScanner:** keep allowed roots that exist even when `realpath()` fails, use one canonical path as the node key, and put missing outermost roots back on the stack during `step()` so a moved content, plugins or uploads dir is still walked.
+
 ## 1.3.2 (2026-12-01)
 
 - **SizeScanner:** when no `root` is requested, walk every allowed root that is not nested under another, so uploads, plugins and `WP_CONTENT_DIR` outside ABSPATH appear in the disk tree.

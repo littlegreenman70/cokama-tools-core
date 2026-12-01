@@ -60,6 +60,7 @@ final class SizeScanner implements Job {
 	public function start( array $params ) {
 		$requested = isset( $params['root'] ) ? (string) $params['root'] : '';
 		$extra     = array();
+		$scan_all  = ( '' === trim( $requested ) );
 		if ( '' !== trim( $requested ) ) {
 			$root  = self::resolve_allowed_root( $requested );
 			$stack = array( $root );
@@ -93,6 +94,7 @@ final class SizeScanner implements Job {
 			'root'                      => $root,
 			'stack'                     => array_values( $stack ),
 			'extra_roots'               => $extra,
+			'scan_all_roots'            => $scan_all,
 			'done'                      => false,
 			'progress'                  => 0,
 			'message'                   => Strings::get( 'scan_starting' ),
@@ -204,9 +206,17 @@ final class SizeScanner implements Job {
 		}
 		$out = array();
 		foreach ( $roots as $root ) {
-			$real = realpath( (string) $root );
+			$root = (string) $root;
+			if ( '' === $root ) {
+				continue;
+			}
+			$real = realpath( $root );
 			if ( false !== $real ) {
-				$out[] = $real;
+				$out[] = self::canonical( $real );
+				continue;
+			}
+			if ( is_dir( $root ) ) {
+				$out[] = self::canonical( $root );
 			}
 		}
 		return array_values( array_unique( $out ) );
@@ -223,7 +233,7 @@ final class SizeScanner implements Job {
 	public static function outermost_allowed_roots() {
 		$normed = array();
 		foreach ( self::allowed_roots() as $root ) {
-			$n = self::norm( rtrim( (string) $root, '/\\' ) );
+			$n = self::canonical( (string) $root );
 			if ( '' !== $n ) {
 				$normed[] = $n;
 			}
@@ -263,26 +273,87 @@ final class SizeScanner implements Job {
 	}
 
 	/**
+	 * Forward-slash path with no trailing slash. Used as SizeScanner node keys.
+	 *
+	 * @param string $path Path.
+	 * @return string
+	 */
+	private static function canonical( $path ) {
+		return self::norm( rtrim( (string) $path, '/\\' ) );
+	}
+
+	/**
+	 * Put outermost allowed roots back on the stack if start() or a later
+	 * save dropped them (moved uploads, plugins or content).
+	 *
+	 * @param string              $root        Primary scan root.
+	 * @param array<int,string>   $stack       Directory stack.
+	 * @param array<string,mixed> $nodes       Directory nodes so far.
+	 * @param array<int,string>   $extra_roots Extra roots to attach at the end.
+	 * @param int                 $estimated   Estimated visits.
+	 * @return array{0:array<int,string>,1:array<int,string>,2:int}
+	 */
+	private static function enqueue_missing_outermost( $root, array $stack, array $nodes, array $extra_roots, $estimated ) {
+		$root_n    = self::canonical( $root );
+		$estimated = (int) $estimated;
+		foreach ( self::outermost_allowed_roots() as $candidate ) {
+			$candidate = self::canonical( $candidate );
+			if ( '' === $candidate || $candidate === $root_n ) {
+				continue;
+			}
+			if ( ! in_array( $candidate, $extra_roots, true ) ) {
+				$extra_roots[] = $candidate;
+			}
+			if ( isset( $nodes[ $candidate ] ) ) {
+				continue;
+			}
+			$on_stack = false;
+			foreach ( $stack as $item ) {
+				if ( self::canonical( (string) $item ) === $candidate ) {
+					$on_stack = true;
+					break;
+				}
+			}
+			if ( $on_stack ) {
+				continue;
+			}
+			$stack[] = $candidate;
+			++$estimated;
+		}
+		return array( $stack, $extra_roots, $estimated );
+	}
+
+	/**
 	 * @param array<string,mixed> $state       State.
 	 * @param float               $time_budget Seconds.
 	 * @return array<string,mixed>
 	 */
 	public function step( array $state, $time_budget ) {
-		$deadline     = microtime( true ) + (float) $time_budget;
-		$stack        = isset( $state['stack'] ) && is_array( $state['stack'] ) ? $state['stack'] : array();
-		$nodes        = isset( $state['nodes'] ) && is_array( $state['nodes'] ) ? $state['nodes'] : array();
-		$unread       = isset( $state['unreadable'] ) && is_array( $state['unreadable'] ) ? $state['unreadable'] : array();
-		$unread_n     = isset( $state['unreadable_count'] ) ? (int) $state['unreadable_count'] : count( $unread );
-		$total_b      = isset( $state['total_bytes'] ) ? (int) $state['total_bytes'] : 0;
-		$total_f      = isset( $state['total_files'] ) ? (int) $state['total_files'] : 0;
-		$visited      = isset( $state['visited'] ) ? (int) $state['visited'] : 0;
-		$estimated    = max( 1, isset( $state['estimated'] ) ? (int) $state['estimated'] : 1 );
-		$root         = isset( $state['root'] ) ? (string) $state['root'] : '';
-		$extra_roots  = isset( $state['extra_roots'] ) && is_array( $state['extra_roots'] ) ? $state['extra_roots'] : array();
-		$top_files    = isset( $state['top_files'] ) && is_array( $state['top_files'] ) ? $state['top_files'] : array();
-		$dead_files   = isset( $state['dead_files'] ) && is_array( $state['dead_files'] ) ? $state['dead_files'] : array();
-		$dead_over    = isset( $state['dead_files_overflow'] ) ? (int) $state['dead_files_overflow'] : 0;
-		$dead_obytes  = isset( $state['dead_files_overflow_bytes'] ) ? (int) $state['dead_files_overflow_bytes'] : 0;
+		$deadline    = microtime( true ) + (float) $time_budget;
+		$stack       = isset( $state['stack'] ) && is_array( $state['stack'] ) ? $state['stack'] : array();
+		$nodes       = isset( $state['nodes'] ) && is_array( $state['nodes'] ) ? $state['nodes'] : array();
+		$unread      = isset( $state['unreadable'] ) && is_array( $state['unreadable'] ) ? $state['unreadable'] : array();
+		$unread_n    = isset( $state['unreadable_count'] ) ? (int) $state['unreadable_count'] : count( $unread );
+		$total_b     = isset( $state['total_bytes'] ) ? (int) $state['total_bytes'] : 0;
+		$total_f     = isset( $state['total_files'] ) ? (int) $state['total_files'] : 0;
+		$visited     = isset( $state['visited'] ) ? (int) $state['visited'] : 0;
+		$estimated   = max( 1, isset( $state['estimated'] ) ? (int) $state['estimated'] : 1 );
+		$root        = isset( $state['root'] ) ? (string) $state['root'] : '';
+		$extra_roots = isset( $state['extra_roots'] ) && is_array( $state['extra_roots'] ) ? $state['extra_roots'] : array();
+		$top_files   = isset( $state['top_files'] ) && is_array( $state['top_files'] ) ? $state['top_files'] : array();
+		$dead_files  = isset( $state['dead_files'] ) && is_array( $state['dead_files'] ) ? $state['dead_files'] : array();
+		$dead_over   = isset( $state['dead_files_overflow'] ) ? (int) $state['dead_files_overflow'] : 0;
+		$dead_obytes = isset( $state['dead_files_overflow_bytes'] ) ? (int) $state['dead_files_overflow_bytes'] : 0;
+		if ( ! empty( $state['scan_all_roots'] ) && empty( $state['extras_enqueued'] ) ) {
+			list( $stack, $extra_roots, $estimated ) = self::enqueue_missing_outermost(
+				$root,
+				$stack,
+				$nodes,
+				$extra_roots,
+				$estimated
+			);
+		}
+
 		$max_per_step = PHP_INT_MAX;
 		if ( function_exists( 'apply_filters' ) ) {
 			/**
@@ -298,7 +369,7 @@ final class SizeScanner implements Job {
 		$processed = 0;
 
 		while ( ! empty( $stack ) && $processed < $max_per_step && microtime( true ) < $deadline ) {
-			$path = array_pop( $stack );
+			$path = self::canonical( (string) array_pop( $stack ) );
 			++$visited;
 			++$processed;
 
@@ -323,7 +394,7 @@ final class SizeScanner implements Job {
 					if ( '.' === $entry || '..' === $entry ) {
 						continue;
 					}
-					$child = $path . DIRECTORY_SEPARATOR . $entry;
+					$child = self::canonical( $path . '/' . $entry );
 					if ( is_link( $child ) ) {
 						continue;
 					}
@@ -396,6 +467,8 @@ final class SizeScanner implements Job {
 		$state['message']                   = $done ? Strings::get( 'scan_complete' ) : Strings::get( 'scanning' );
 		$state['root']                      = $root;
 		$state['extra_roots']               = $extra_roots;
+		$state['scan_all_roots']            = ! empty( $state['scan_all_roots'] );
+		$state['extras_enqueued']           = ! empty( $state['scan_all_roots'] ) || ! empty( $state['extras_enqueued'] );
 		$state['top_files']                 = $top_files;
 		$state['dead_files']                = $dead_files;
 		$state['dead_files_overflow']       = $dead_over;
@@ -408,7 +481,19 @@ final class SizeScanner implements Job {
 				$tree['children'] = array();
 			}
 			foreach ( $extras as $extra_root ) {
-				$branch             = self::build_tree( self::norm( (string) $extra_root ), $nodes );
+				$key = self::canonical( (string) $extra_root );
+				if ( ! isset( $nodes[ $key ] ) ) {
+					foreach ( array_keys( $nodes ) as $nk ) {
+						if ( self::canonical( (string) $nk ) === $key ) {
+							$key = $nk;
+							break;
+						}
+					}
+				}
+				if ( ! isset( $nodes[ $key ] ) ) {
+					continue;
+				}
+				$branch             = self::build_tree( $key, $nodes );
 				$tree['children'][] = $branch;
 				$tree['bytes']     += isset( $branch['bytes'] ) ? (int) $branch['bytes'] : 0;
 				$tree['files']     += isset( $branch['files'] ) ? (int) $branch['files'] : 0;
