@@ -2,16 +2,16 @@
 /**
  * Suite version election tests.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Tests\Unit;
+namespace Cokama\Core\Tests\Unit;
 
-use IWorksIE\Core\Suite\Registry;
+use Cokama\Core\Suite\Registry;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\Core\Suite\Registry::elect
+ * @covers \Cokama\Core\Suite\Registry::elect
  */
 final class SuiteRegistryTest extends TestCase {
 

@@ -2,10 +2,10 @@
 /**
  * Chunked job interface.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Jobs;
+namespace Cokama\Core\Jobs;
 
 /**
  * Resumable background-style job executed in AJAX steps.

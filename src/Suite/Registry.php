@@ -2,21 +2,21 @@
 /**
  * Suite-wide registration and menu version election.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Suite;
+namespace Cokama\Core\Suite;
 
-use IWorksIE\Core\Core;
-use IWorksIE\Core\Strings;
+use Cokama\Core\Core;
+use Cokama\Core\Strings;
 
 /**
  * Registers this core copy and elects which copy owns the top-level menu.
  *
  * Public hook contract (do not rename or remove fields; add only):
- * - Filter `iworks_tools_register_core`: array of [ version, render_overview, register_menu ].
- * - Filter `iworks_tools_plugins`: array of plugin cards.
- * - Filter `iworks_tools_catalogue`: array of external tool links (default empty).
+ * - Filter `cokama_tools_register_core`: array of [ version, render_overview, register_menu ].
+ * - Filter `cokama_tools_plugins`: array of plugin cards.
+ * - Filter `cokama_tools_catalogue`: array of external tool links (default empty).
  */
 final class Registry {
 
@@ -38,8 +38,8 @@ final class Registry {
 	 * @return void
 	 */
 	public function register() {
-		add_filter( 'iworks_tools_register_core', array( $this, 'register_core' ), 10, 1 );
-		add_filter( 'iworks_tools_plugins', array( $this, 'register_plugin' ), 10, 1 );
+		add_filter( 'cokama_tools_register_core', array( $this, 'register_core' ), 10, 1 );
+		add_filter( 'cokama_tools_plugins', array( $this, 'register_plugin' ), 10, 1 );
 		add_action( 'admin_menu', array( $this, 'maybe_own_menu' ), 5 );
 	}
 
@@ -91,11 +91,11 @@ final class Registry {
 	 * @return void
 	 */
 	public function maybe_own_menu() {
-		if ( ! empty( $GLOBALS['iworks_tools_menu_owner'] ) ) {
+		if ( ! empty( $GLOBALS['cokama_tools_menu_owner'] ) ) {
 			return;
 		}
 
-		$cores = apply_filters( 'iworks_tools_register_core', array() );
+		$cores = apply_filters( 'cokama_tools_register_core', array() );
 		if ( ! is_array( $cores ) || empty( $cores ) ) {
 			return;
 		}
@@ -105,7 +105,7 @@ final class Registry {
 			return;
 		}
 
-		$GLOBALS['iworks_tools_menu_owner'] = isset( $winner['slug'] ) ? (string) $winner['slug'] : 'unknown';
+		$GLOBALS['cokama_tools_menu_owner'] = isset( $winner['slug'] ) ? (string) $winner['slug'] : 'unknown';
 		call_user_func( $winner['register_menu'], $winner );
 	}
 
@@ -139,7 +139,7 @@ final class Registry {
 	 * @return void
 	 */
 	public function register_top_menu( $winner = array() ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
-		$cores   = apply_filters( 'iworks_tools_register_core', array() );
+		$cores   = apply_filters( 'cokama_tools_register_core', array() );
 		$elected = self::elect( is_array( $cores ) ? $cores : array() );
 		$render  = isset( $elected['render_overview'] ) && is_callable( $elected['render_overview'] )
 			? $elected['render_overview']
@@ -149,18 +149,18 @@ final class Registry {
 			Strings::get( 'menu_title' ),
 			Strings::get( 'menu_title' ),
 			(string) $this->core->config( 'capability' ),
-			'iworks-tools',
+			'cokama-tools',
 			$render,
 			'dashicons-admin-tools',
 			75
 		);
 
 		add_submenu_page(
-			'iworks-tools',
+			'cokama-tools',
 			Strings::get( 'overview' ),
 			Strings::get( 'overview' ),
 			(string) $this->core->config( 'capability' ),
-			'iworks-tools',
+			'cokama-tools',
 			$render
 		);
 	}
@@ -175,11 +175,11 @@ final class Registry {
 			wp_die( esc_html( Strings::get( 'not_allowed' ) ) );
 		}
 
-		$plugins = apply_filters( 'iworks_tools_plugins', array() );
+		$plugins = apply_filters( 'cokama_tools_plugins', array() );
 		if ( ! is_array( $plugins ) ) {
 			$plugins = array();
 		}
-		$catalogue = apply_filters( 'iworks_tools_catalogue', array() );
+		$catalogue = apply_filters( 'cokama_tools_catalogue', array() );
 		if ( ! is_array( $catalogue ) ) {
 			$catalogue = array();
 		}

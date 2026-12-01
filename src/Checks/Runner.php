@@ -2,13 +2,13 @@
 /**
  * Synchronous and AJAX check runner.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Checks;
+namespace Cokama\Core\Checks;
 
-use IWorksIE\Core\Core;
-use IWorksIE\Core\Strings;
+use Cokama\Core\Core;
+use Cokama\Core\Strings;
 
 /**
  * Runs checks and exposes AJAX for one-at-a-time execution.

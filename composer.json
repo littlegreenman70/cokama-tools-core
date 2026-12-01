@@ -1,11 +1,11 @@
 {
-	"name": "iworksie/tools-core",
-	"description": "Shared core library for the free iWorks.ie Tools WordPress plugin suite.",
+	"name": "cokama/tools-core",
+	"description": "Shared core library for the free Cokama Tools WordPress plugin suite.",
 	"type": "library",
 	"license": "GPL-2.0-or-later",
 	"authors": [
 		{
-			"name": "iWorks.ie",
+			"name": "iWorks Ireland",
 			"homepage": "https://www.iworks.ie"
 		}
 	],
@@ -25,12 +25,12 @@
 	},
 	"autoload": {
 		"psr-4": {
-			"IWorksIE\\Core\\": "src/"
+			"Cokama\\Core\\": "src/"
 		}
 	},
 	"autoload-dev": {
 		"psr-4": {
-			"IWorksIE\\Core\\Tests\\": "tests/"
+			"Cokama\\Core\\Tests\\": "tests/"
 		}
 	},
 	"scripts": {

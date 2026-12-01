@@ -2,14 +2,14 @@
 /**
  * Standard admin screen layout.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Admin;
+namespace Cokama\Core\Admin;
 
-use IWorksIE\Core\Core;
-use IWorksIE\Core\Strings;
-use IWorksIE\Core\UI;
+use Cokama\Core\Core;
+use Cokama\Core\Strings;
+use Cokama\Core\UI;
 
 /**
  * Renders the shared page chrome for plugin screens and Overview.
@@ -29,7 +29,7 @@ final class Page {
 	}
 
 	/**
-	 * Render a standard iWorks Tools screen.
+	 * Render a standard Cokama Tools screen.
 	 *
 	 * @param array<string,mixed> $args    Screen options (title, version, tagline, tabs).
 	 * @param callable            $content Callback that echoes the body.
@@ -68,8 +68,7 @@ final class Page {
 				$url       = add_query_arg( 'tab', $key );
 				$is_active = ( $key === $active );
 				$class     = $is_active ? 'iwt-tabs__tab is-active' : 'iwt-tabs__tab';
-				$aria      = $is_active ? ' aria-current="page"' : '';
-				echo '<a class="' . esc_attr( $class ) . '" href="' . esc_url( $url ) . '"' . $aria . '>' . esc_html( (string) $label ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $aria is fixed string.
+				echo '<a class="' . esc_attr( $class ) . '" href="' . esc_url( $url ) . '"' . ( $is_active ? ' aria-current="page"' : '' ) . '>' . esc_html( (string) $label ) . '</a>';
 			}
 			echo '</nav>';
 		}
@@ -91,7 +90,7 @@ final class Page {
 	 * Shared footer: listing link, optional service line, optional rating link.
 	 *
 	 * Uses plugin config keys `site_page_url` and `service_line`. When either is
-	 * missing, the service line is skipped. Both iWorks.ie links carry the
+	 * missing, the service line is skipped. Both Cokama links carry the
 	 * footer UTM action-row params.
 	 *
 	 * @return void
@@ -117,7 +116,7 @@ final class Page {
 	}
 
 	/**
-	 * Append the shared footer UTM params to an iWorks.ie URL.
+	 * Append the shared footer UTM params to an Cokama URL.
 	 *
 	 * @param string $url  Absolute URL.
 	 * @param string $slug Plugin slug used as utm_medium.

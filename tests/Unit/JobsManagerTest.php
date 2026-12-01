@@ -2,17 +2,17 @@
 /**
  * Job manager time-budget / stale helpers (no WordPress).
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Tests\Unit;
+namespace Cokama\Core\Tests\Unit;
 
-use IWorksIE\Core\Jobs\Manager;
+use Cokama\Core\Jobs\Manager;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
 /**
- * @covers \IWorksIE\Core\Jobs\Manager
+ * @covers \Cokama\Core\Jobs\Manager
  */
 final class JobsManagerTest extends TestCase {
 

@@ -2,10 +2,10 @@
 /**
  * Integration: core assets resolve when the example plugin is loaded via symlink.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Tests\Integration;
+namespace Cokama\Core\Tests\Integration;
 
 use WP_UnitTestCase;
 
@@ -22,10 +22,10 @@ final class SymlinkAssetsTest extends WP_UnitTestCase {
 
 	public function setUp(): void {
 		parent::setUp();
-		$source = dirname( __DIR__, 2 ) . '/examples/iworksie-example-one';
+		$source = dirname( __DIR__, 2 ) . '/examples/cokama-example-one';
 		$this->assertDirectoryExists( $source );
 
-		$plugins = WP_PLUGIN_DIR . '/iworksie-example-one-symlink-test';
+		$plugins = WP_PLUGIN_DIR . '/cokama-example-one-symlink-test';
 		if ( file_exists( $plugins ) || is_link( $plugins ) ) {
 			if ( is_link( $plugins ) || is_file( $plugins ) ) {
 				unlink( $plugins );
@@ -46,27 +46,27 @@ final class SymlinkAssetsTest extends WP_UnitTestCase {
 		$user = self::factory()->user->create( array( 'role' => 'administrator' ) );
 		wp_set_current_user( $user );
 
-		$plugin_file = $this->link . '/iworksie-example-one.php';
+		$plugin_file = $this->link . '/cokama-example-one.php';
 		$this->assertFileExists( $plugin_file );
 
 		// Boot a fresh Core against the symlinked plugin file.
-		\IWorksIE\ExampleOne\Vendor\IWorksIE\Core\Strings::set_text_domain( 'iworksie-example-one' );
-		$core = \IWorksIE\ExampleOne\Vendor\IWorksIE\Core\Core::boot(
+		\Cokama\ExampleOne\Vendor\Cokama\Core\Strings::set_text_domain( 'cokama-example-one' );
+		$core = \Cokama\ExampleOne\Vendor\Cokama\Core\Core::boot(
 			array(
 				'plugin_file' => $plugin_file,
-				'slug'        => 'iworksie-example-one-symlink-test',
-				'prefix'      => 'iwieosl',
+				'slug'        => 'cokama-example-one-symlink-test',
+				'prefix'      => 'cokama_eosl',
 				'name'        => 'Example One Symlink',
 				'version'     => '1.0.0',
-				'text_domain' => 'iworksie-example-one',
+				'text_domain' => 'cokama-example-one',
 			)
 		);
 
-		$hook = 'iworks-tools_page_iworksie-example-one-symlink-test';
+		$hook = 'cokama-tools_page_cokama-example-one-symlink-test';
 		set_current_screen( $hook );
 		do_action( 'admin_enqueue_scripts', $hook );
 
-		$handle = 'iwieosl-iwt-core';
+		$handle = 'cokama_eosl-iwt-core';
 		$this->assertTrue( wp_style_is( $handle, 'registered' ) || wp_style_is( $handle, 'enqueued' ) );
 		$this->assertTrue( wp_script_is( $handle, 'registered' ) || wp_script_is( $handle, 'enqueued' ) );
 

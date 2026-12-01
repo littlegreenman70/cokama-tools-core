@@ -2,12 +2,12 @@
 /**
  * Unit tests for Assets::relative_to_plugin().
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Tests\Unit;
+namespace Cokama\Core\Tests\Unit;
 
-use IWorksIE\Core\Assets;
+use Cokama\Core\Assets;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -21,12 +21,12 @@ final class AssetsRelativePathTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		$this->tmp = sys_get_temp_dir() . '/iwt-assets-' . uniqid( '', false );
-		mkdir( $this->tmp . '/plugin/vendor-prefixed/iworksie/tools-core/assets/css', 0777, true );
+		mkdir( $this->tmp . '/plugin/vendor-prefixed/cokama/tools-core/assets/css', 0777, true );
 		mkdir( $this->tmp . '/plugin/assets/css', 0777, true );
 		file_put_contents( $this->tmp . '/plugin/plugin.php', "<?php\n" );
 		file_put_contents( $this->tmp . '/plugin/assets/css/iwt-core.css', '/* x */' );
 		file_put_contents(
-			$this->tmp . '/plugin/vendor-prefixed/iworksie/tools-core/assets/css/iwt-core.css',
+			$this->tmp . '/plugin/vendor-prefixed/cokama/tools-core/assets/css/iwt-core.css',
 			'/* x */'
 		);
 
@@ -53,10 +53,10 @@ final class AssetsRelativePathTest extends TestCase {
 
 	public function test_relative_when_assets_live_under_vendor_prefixed() {
 		$rel = Assets::relative_to_plugin(
-			$this->tmp . '/plugin/vendor-prefixed/iworksie/tools-core',
+			$this->tmp . '/plugin/vendor-prefixed/cokama/tools-core',
 			$this->tmp . '/plugin/plugin.php'
 		);
-		$this->assertSame( 'vendor-prefixed/iworksie/tools-core', $rel );
+		$this->assertSame( 'vendor-prefixed/cokama/tools-core', $rel );
 	}
 
 	public function test_relative_through_symlinked_plugin() {

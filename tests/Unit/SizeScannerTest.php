@@ -2,16 +2,18 @@
 /**
  * SizeScanner unit tests against a temp fixture.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Tests\Unit;
+namespace Cokama\Core\Tests\Unit;
 
-use IWorksIE\Core\Filesystem\SizeScanner;
+use Brain\Monkey;
+use Brain\Monkey\Functions;
+use Cokama\Core\Filesystem\SizeScanner;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\Core\Filesystem\SizeScanner
+ * @covers \Cokama\Core\Filesystem\SizeScanner
  */
 final class SizeScannerTest extends TestCase {
 
@@ -20,6 +22,12 @@ final class SizeScannerTest extends TestCase {
 
 	protected function setUp(): void {
 		parent::setUp();
+		Monkey\setUp();
+		Functions\when( 'wp_normalize_path' )->alias(
+			static function ( $path ) {
+				return str_replace( '\\', '/', (string) $path );
+			}
+		);
 		$this->dir = sys_get_temp_dir() . '/iwt-scan-' . uniqid( '', true );
 		mkdir( $this->dir . '/keep', 0755, true );
 		mkdir( $this->dir . '/updraft', 0755, true );
@@ -42,6 +50,7 @@ final class SizeScannerTest extends TestCase {
 			chmod( $unread, 0755 );
 		}
 		$this->rrmdir( $this->dir );
+		Monkey\tearDown();
 		parent::tearDown();
 	}
 

@@ -2,12 +2,12 @@
 /**
  * Dummy job that counts to 100 in steps.
  *
- * @package IWorksIE\ExampleOne
+ * @package Cokama\ExampleOne
  */
 
-namespace IWorksIE\ExampleOne;
+namespace Cokama\ExampleOne;
 
-use IWorksIE\ExampleOne\Vendor\IWorksIE\Core\Jobs\Job;
+use Cokama\ExampleOne\Vendor\Cokama\Core\Jobs\Job;
 
 /**
  * Increments a counter toward 100 within the time budget.

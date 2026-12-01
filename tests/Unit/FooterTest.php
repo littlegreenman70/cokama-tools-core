@@ -2,18 +2,18 @@
 /**
  * Shared admin footer rendering.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Tests\Unit;
+namespace Cokama\Core\Tests\Unit;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;
-use IWorksIE\Core\Admin\Page;
+use Cokama\Core\Admin\Page;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\Core\Admin\Page
+ * @covers \Cokama\Core\Admin\Page
  */
 final class FooterTest extends TestCase {
 
@@ -45,16 +45,16 @@ final class FooterTest extends TestCase {
 	public function test_footer_includes_listing_service_line_and_utm() {
 		$html = $this->render_footer(
 			array(
-				'slug'          => 'iworksie-health-check',
+				'slug'          => 'cokama-health-check',
 				'site_page_url' => 'https://iworks.ie/wp-tools/health-check/',
-				'service_line'  => 'Rather someone fixed these for you? iWorks can look after your site on a yearly plan →',
-				'wporg_url'     => 'https://wordpress.org/plugins/iworksie-health-check/',
+				'service_line'  => 'Rather someone fixed these for you? iWorks Ireland can look after your site on a yearly plan →',
+				'wporg_url'     => 'https://wordpress.org/plugins/cokama-health-check/',
 			)
 		);
 
-		$this->assertStringContainsString( 'More free plugins from iWorks →', $html );
-		$this->assertStringContainsString( 'https://iworks.ie/wp-tools/?utm_source=wp-plugin&utm_medium=iworksie-health-check&utm_campaign=footer', $html );
-		$this->assertStringContainsString( 'https://iworks.ie/wp-tools/health-check/?utm_source=wp-plugin&utm_medium=iworksie-health-check&utm_campaign=footer', $html );
+		$this->assertStringContainsString( 'More free Cokama plugins by iWorks Ireland →', $html );
+		$this->assertStringContainsString( 'https://iworks.ie/wp-tools/?utm_source=wp-plugin&utm_medium=cokama-health-check&utm_campaign=footer', $html );
+		$this->assertStringContainsString( 'https://iworks.ie/wp-tools/health-check/?utm_source=wp-plugin&utm_medium=cokama-health-check&utm_campaign=footer', $html );
 		$this->assertStringContainsString( 'Rather someone fixed these for you?', $html );
 		$this->assertStringContainsString( 'Rate this plugin', $html );
 		$this->assertStringNotContainsString( 'Need a custom plugin', $html );
@@ -64,14 +64,14 @@ final class FooterTest extends TestCase {
 	public function test_footer_skips_service_line_when_config_missing() {
 		$html = $this->render_footer(
 			array(
-				'slug'          => 'iworksie-migrate',
+				'slug'          => 'cokama-migrate',
 				'site_page_url' => '',
 				'service_line'  => '',
 				'wporg_url'     => '',
 			)
 		);
 
-		$this->assertStringContainsString( 'https://iworks.ie/wp-tools/?utm_source=wp-plugin&utm_medium=iworksie-migrate&utm_campaign=footer', $html );
+		$this->assertStringContainsString( 'https://iworks.ie/wp-tools/?utm_source=wp-plugin&utm_medium=cokama-migrate&utm_campaign=footer', $html );
 		$this->assertStringNotContainsString( 'wp-tools/migrate', $html );
 		$this->assertStringNotContainsString( 'Rate this plugin', $html );
 	}

@@ -2,17 +2,17 @@
 /**
  * Report builder tests.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Tests\Unit;
+namespace Cokama\Core\Tests\Unit;
 
-use IWorksIE\Core\Checks\Result;
-use IWorksIE\Core\Report;
+use Cokama\Core\Checks\Result;
+use Cokama\Core\Report;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\Core\Report
+ * @covers \Cokama\Core\Report
  */
 final class ReportTest extends TestCase {
 

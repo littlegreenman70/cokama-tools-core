@@ -1,11 +1,11 @@
 {
-	"name": "iworksie/example-one",
-	"description": "Example consumer of iworks-tools-core",
+	"name": "cokama/example-one",
+	"description": "Example consumer of cokama-tools-core",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"require": {
 		"php": ">=7.4",
-		"iworksie/tools-core": "@dev"
+		"cokama/tools-core": "@dev"
 	},
 	"require-dev": {
 		"brianhenryie/strauss": "^0.32"
@@ -21,17 +21,17 @@
 	],
 	"autoload": {
 		"psr-4": {
-			"IWorksIE\\ExampleOne\\": "src/"
+			"Cokama\\ExampleOne\\": "src/"
 		}
 	},
 	"extra": {
 		"strauss": {
 			"target_directory": "vendor-prefixed",
-			"namespace_prefix": "IWorksIE\\ExampleOne\\Vendor\\",
-			"classmap_prefix": "IWorksIE_ExampleOne_",
-			"constant_prefix": "IWIEO_",
+			"namespace_prefix": "Cokama\\ExampleOne\\Vendor\\",
+			"classmap_prefix": "Cokama_ExampleOne_",
+			"constant_prefix": "COKAMA_EO_",
 			"packages": [
-				"iworksie/tools-core"
+				"cokama/tools-core"
 			],
 			"delete_vendor_packages": false
 		}

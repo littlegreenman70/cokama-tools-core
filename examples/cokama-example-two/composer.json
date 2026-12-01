@@ -1,11 +1,11 @@
 {
-	"name": "iworksie/example-two",
-	"description": "Example consumer of iworks-tools-core pretending to ship 1.0.1",
+	"name": "cokama/example-two",
+	"description": "Example consumer of cokama-tools-core pretending to ship 1.0.1",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"require": {
 		"php": ">=7.4",
-		"iworksie/tools-core": "@dev"
+		"cokama/tools-core": "@dev"
 	},
 	"require-dev": {
 		"brianhenryie/strauss": "^0.32"
@@ -21,17 +21,17 @@
 	],
 	"autoload": {
 		"psr-4": {
-			"IWorksIE\\ExampleTwo\\": "src/"
+			"Cokama\\ExampleTwo\\": "src/"
 		}
 	},
 	"extra": {
 		"strauss": {
 			"target_directory": "vendor-prefixed",
-			"namespace_prefix": "IWorksIE\\ExampleTwo\\Vendor\\",
-			"classmap_prefix": "IWorksIE_ExampleTwo_",
-			"constant_prefix": "IWIET_",
+			"namespace_prefix": "Cokama\\ExampleTwo\\Vendor\\",
+			"classmap_prefix": "Cokama_ExampleTwo_",
+			"constant_prefix": "COKAMA_ET_",
 			"packages": [
-				"iworksie/tools-core"
+				"cokama/tools-core"
 			],
 			"delete_vendor_packages": false
 		}

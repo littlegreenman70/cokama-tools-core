@@ -2,18 +2,18 @@
 /**
  * Summary score ring colour bands.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Tests\Unit;
+namespace Cokama\Core\Tests\Unit;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;
-use IWorksIE\Core\UI;
+use Cokama\Core\UI;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\Core\UI::summary_bar
+ * @covers \Cokama\Core\UI::summary_bar
  */
 final class SummaryScoreTest extends TestCase {
 

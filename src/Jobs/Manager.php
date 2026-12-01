@@ -2,13 +2,13 @@
 /**
  * Job state storage and AJAX endpoints.
  *
- * @package IWorksIE\Core
+ * @package Cokama\Core
  */
 
-namespace IWorksIE\Core\Jobs;
+namespace Cokama\Core\Jobs;
 
-use IWorksIE\Core\Core;
-use IWorksIE\Core\Strings;
+use Cokama\Core\Core;
+use Cokama\Core\Strings;
 
 /**
  * Manages one running job per id with option-backed state.
@@ -90,7 +90,7 @@ final class Manager {
 			 * @param float $budget Seconds.
 			 * @param Core  $core   Core instance.
 			 */
-			$budget = (float) apply_filters( 'iworks_tools_job_time_budget', $budget, $this->core );
+			$budget = (float) apply_filters( 'cokama_tools_job_time_budget', $budget, $this->core );
 		}
 		return $budget;
 	}

@@ -1,14 +1,14 @@
 <?php
 /**
- * Dummy checks for example one.
+ * Dummy checks for example two.
  *
- * @package IWorksIE\ExampleOne
+ * @package Cokama\ExampleTwo
  */
 
-namespace IWorksIE\ExampleOne;
+namespace Cokama\ExampleTwo;
 
-use IWorksIE\ExampleOne\Vendor\IWorksIE\Core\Checks\Check;
-use IWorksIE\ExampleOne\Vendor\IWorksIE\Core\Checks\Result;
+use Cokama\ExampleTwo\Vendor\Cokama\Core\Checks\Check;
+use Cokama\ExampleTwo\Vendor\Cokama\Core\Checks\Result;
 
 /**
  * Always-good dummy check.
@@ -21,7 +21,7 @@ final class DummyGoodCheck implements Check {
 	 * @return string
 	 */
 	public function id() {
-		return 'example_one_good';
+		return 'example_two_good';
 	}
 
 	/**
@@ -30,7 +30,7 @@ final class DummyGoodCheck implements Check {
 	 * @return string
 	 */
 	public function label() {
-		return 'Example One baseline';
+		return 'Example Two baseline';
 	}
 
 	/**
@@ -49,7 +49,7 @@ final class DummyGoodCheck implements Check {
 	 */
 	public function run() {
 		return Result::good(
-			'Example One baseline',
+			'Example Two baseline',
 			'Everything looks fine in this dummy check.',
 			array(
 				'why' => 'Demonstrates a good status card.',
@@ -70,7 +70,7 @@ final class DummyRecommendedCheck implements Check {
 	 * @return string
 	 */
 	public function id() {
-		return 'example_one_recommended';
+		return 'example_two_recommended';
 	}
 
 	/**
@@ -79,7 +79,7 @@ final class DummyRecommendedCheck implements Check {
 	 * @return string
 	 */
 	public function label() {
-		return 'Example One suggestion';
+		return 'Example Two suggestion';
 	}
 
 	/**
@@ -98,7 +98,7 @@ final class DummyRecommendedCheck implements Check {
 	 */
 	public function run() {
 		return Result::recommended(
-			'Example One suggestion',
+			'Example Two suggestion',
 			'This dummy check always recommends a review.',
 			array(
 				'why' => 'Shows the recommended badge and expandable help.',
