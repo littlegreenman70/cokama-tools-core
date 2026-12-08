@@ -43,8 +43,13 @@ final class Page {
 		$allowed = array_keys( $tabs );
 		$active  = '';
 		if ( ! empty( $tabs ) ) {
-			$requested = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( (string) $_GET['tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$active    = in_array( $requested, $allowed, true ) ? $requested : (string) reset( $allowed );
+			$tab_nonce = (string) $this->core->config( 'prefix' ) . '_tab';
+			$requested = '';
+			if ( isset( $_GET['tab'], $_GET['_wpnonce'] )
+				&& wp_verify_nonce( sanitize_text_field( wp_unslash( (string) $_GET['_wpnonce'] ) ), $tab_nonce ) ) {
+				$requested = sanitize_key( wp_unslash( (string) $_GET['tab'] ) );
+			}
+			$active = in_array( $requested, $allowed, true ) ? $requested : (string) reset( $allowed );
 		}
 
 		echo '<div class="wrap iwt-page">';
@@ -65,7 +70,7 @@ final class Page {
 		if ( ! empty( $tabs ) ) {
 			echo '<nav class="iwt-tabs" aria-label="' . esc_attr( $title ) . '">';
 			foreach ( $tabs as $key => $label ) {
-				$url       = add_query_arg( 'tab', $key );
+				$url       = wp_nonce_url( add_query_arg( 'tab', $key ), (string) $this->core->config( 'prefix' ) . '_tab' );
 				$is_active = ( $key === $active );
 				$class     = $is_active ? 'iwt-tabs__tab is-active' : 'iwt-tabs__tab';
 				echo '<a class="' . esc_attr( $class ) . '" href="' . esc_url( $url ) . '"' . ( $is_active ? ' aria-current="page"' : '' ) . '>' . esc_html( (string) $label ) . '</a>';
@@ -103,7 +108,7 @@ final class Page {
 
 		echo '<footer class="iwt-page__footer">';
 		echo '<div class="iwt-page__footer-actions">';
-		echo '<p><a href="' . esc_url( $this->with_footer_utm( 'https://iworks.ie/wp-tools/', $slug ) ) . '" rel="noopener noreferrer">' . esc_html( Strings::get( 'more_plugins' ) ) . '</a></p>';
+		echo '<p><a href="' . esc_url( $this->with_footer_utm( 'https://cokama.com/tools/', $slug ) ) . '" rel="noopener noreferrer">' . esc_html( Strings::get( 'more_plugins' ) ) . '</a></p>';
 		if ( '' !== $site_page_url && '' !== $service_line ) {
 			echo '<p><a href="' . esc_url( $this->with_footer_utm( $site_page_url, $slug ) ) . '" rel="noopener noreferrer">' . esc_html( $service_line ) . '</a></p>';
 		}

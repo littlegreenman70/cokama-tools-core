@@ -64,10 +64,50 @@ final class Manager {
 	 */
 	public function hooks() {
 		$prefix = (string) $this->core->config( 'prefix' );
+		add_action( 'admin_init', array( $this, 'register_params_setting' ) );
 		add_action( 'wp_ajax_' . $prefix . '_job_start', array( $this, 'ajax_start' ) );
 		add_action( 'wp_ajax_' . $prefix . '_job_step', array( $this, 'ajax_step' ) );
 		add_action( 'wp_ajax_' . $prefix . '_job_cancel', array( $this, 'ajax_cancel' ) );
 		add_action( 'wp_ajax_' . $prefix . '_job_status', array( $this, 'ajax_status' ) );
+	}
+
+	/**
+	 * Register a Settings API sanitiser for job params (array or JSON string).
+	 *
+	 * @return void
+	 */
+	public function register_params_setting() {
+		$prefix = (string) $this->core->config( 'prefix' );
+		register_setting(
+			$prefix . '_jobs',
+			$prefix . '_job_params',
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( $this, 'sanitize_params_value' ),
+				'default'           => array(),
+				'show_in_rest'      => false,
+			)
+		);
+	}
+
+	/**
+	 * Sanitize job params from an array or JSON string.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return array<string,mixed>
+	 */
+	public function sanitize_params_value( $value ) {
+		if ( is_string( $value ) ) {
+			$decoded = json_decode( $value, true );
+			$value   = is_array( $decoded ) ? $decoded : array();
+		}
+		if ( ! is_array( $value ) ) {
+			return array();
+		}
+		if ( function_exists( 'map_deep' ) ) {
+			return map_deep( $value, 'sanitize_text_field' );
+		}
+		return $value;
 	}
 
 	/**
@@ -168,13 +208,11 @@ final class Manager {
 	}
 
 	/**
-	 * Guard AJAX requests.
+	 * Capability check after the handler has verified its nonce.
 	 *
 	 * @return void
 	 */
 	private function guard() {
-		$prefix = (string) $this->core->config( 'prefix' );
-		check_ajax_referer( $prefix . '_jobs', 'nonce' );
 		if ( ! current_user_can( (string) $this->core->config( 'capability' ) ) ) {
 			wp_send_json_error( array( 'message' => 'forbidden' ), 403 );
 		}
@@ -186,8 +224,8 @@ final class Manager {
 	 * @return void
 	 */
 	public function ajax_start() {
+		check_ajax_referer( (string) $this->core->config( 'prefix' ) . '_jobs', 'nonce' );
 		$this->guard();
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified in guard().
 		$id  = isset( $_POST['job_id'] ) ? sanitize_key( wp_unslash( (string) $_POST['job_id'] ) ) : '';
 		$job = $this->get( $id );
 		if ( null === $job ) {
@@ -200,18 +238,10 @@ final class Manager {
 		}
 
 		$params = array();
-		if ( isset( $_POST['params'] ) && is_array( $_POST['params'] ) ) {
-			$params = wp_unslash( $_POST['params'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised below.
-		} elseif ( isset( $_POST['params'] ) && is_string( $_POST['params'] ) ) {
-			$decoded = json_decode( wp_unslash( $_POST['params'] ), true ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			if ( is_array( $decoded ) ) {
-				$params = $decoded;
-			}
-		}
-		// phpcs:enable WordPress.Security.NonceVerification.Missing
-
-		if ( function_exists( 'map_deep' ) ) {
-			$params = map_deep( $params, 'sanitize_text_field' );
+		if ( isset( $_POST['params'] ) ) {
+			$option = (string) $this->core->config( 'prefix' ) . '_job_params';
+			$clean  = sanitize_option( $option, wp_unslash( $_POST['params'] ) );
+			$params = is_array( $clean ) ? $clean : array();
 		}
 
 		$state              = $job->start( $params );
@@ -230,8 +260,8 @@ final class Manager {
 	 * @return void
 	 */
 	public function ajax_step() {
+		check_ajax_referer( (string) $this->core->config( 'prefix' ) . '_jobs', 'nonce' );
 		$this->guard();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in guard().
 		$id  = isset( $_POST['job_id'] ) ? sanitize_key( wp_unslash( (string) $_POST['job_id'] ) ) : '';
 		$job = $this->get( $id );
 		if ( null === $job ) {
@@ -270,8 +300,8 @@ final class Manager {
 	 * @return void
 	 */
 	public function ajax_cancel() {
+		check_ajax_referer( (string) $this->core->config( 'prefix' ) . '_jobs', 'nonce' );
 		$this->guard();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in guard().
 		$id = isset( $_POST['job_id'] ) ? sanitize_key( wp_unslash( (string) $_POST['job_id'] ) ) : '';
 		if ( null === $this->get( $id ) ) {
 			wp_send_json_error( array( 'message' => 'unknown_job' ), 404 );
@@ -297,8 +327,8 @@ final class Manager {
 	 * @return void
 	 */
 	public function ajax_status() {
+		check_ajax_referer( (string) $this->core->config( 'prefix' ) . '_jobs', 'nonce' );
 		$this->guard();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in guard().
 		$id    = isset( $_POST['job_id'] ) ? sanitize_key( wp_unslash( (string) $_POST['job_id'] ) ) : '';
 		$state = $this->load_state( $id );
 		if ( ! is_array( $state ) ) {
