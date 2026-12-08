@@ -137,7 +137,11 @@ final class Report {
 		nocache_headers();
 		header( 'Content-Type: text/markdown; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
-		echo $raw; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Markdown download (Content-Type: text/markdown), not HTML.
+		$out = fopen( 'php://output', 'wb' );
+		if ( false !== $out ) {
+			fwrite( $out, $raw ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Markdown download to php://output, not a filesystem path.
+			fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Markdown download to php://output, not a filesystem path.
+		}
 		exit;
 	}
 

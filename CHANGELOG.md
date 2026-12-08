@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.6 (2026-12-08)
+
+- Stricter AJAX input sanitising and nonce checks; Markdown reports download via php://output.
+- Tab links carry a nonce; forbidden PHPCS security suppressions removed.
+
 ## 1.3.5 (2026-12-01)
 
 - **Footer:** listing link is `https://cokama.com/tools/`. UTM parameters are unchanged.
