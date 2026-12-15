@@ -83,7 +83,7 @@ final class Report {
 			if ( empty( $grouped[ $status ] ) ) {
 				continue;
 			}
-			$lines[] = '## ' . ( isset( $status_labels[ $status ] ) ? $status_labels[ $status ] : $status );
+			$lines[] = '## ' . $status_labels[ $status ];
 			$lines[] = '';
 			foreach ( $grouped[ $status ] as $result ) {
 				$lines[] = '### ' . $result->label();
