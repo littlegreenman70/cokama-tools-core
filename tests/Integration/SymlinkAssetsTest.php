@@ -50,7 +50,6 @@ final class SymlinkAssetsTest extends WP_UnitTestCase {
 		$this->assertFileExists( $plugin_file );
 
 		// Boot a fresh Core against the symlinked plugin file.
-		\Cokama\ExampleOne\Vendor\Cokama\Core\Strings::set_text_domain( 'cokama-example-one' );
 		$core = \Cokama\ExampleOne\Vendor\Cokama\Core\Core::boot(
 			array(
 				'plugin_file' => $plugin_file,

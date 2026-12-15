@@ -14,8 +14,6 @@
 	<arg value="ps"/>
 
 	<rule ref="WordPress">
-		<!-- Core has no own text domain; Strings::get() uses the plugin domain at runtime. -->
-		<exclude name="WordPress.WP.I18n"/>
 		<!-- PSR-4 / Composer classmap filenames. -->
 		<exclude name="WordPress.Files.FileName"/>
 		<!-- Property/@var blocks are documented by type; short prose is optional. -->
@@ -36,6 +34,14 @@
 				<element value="cokama_tools"/>
 				<element value="cokama_eo"/>
 				<element value="cokama_et"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="cokama-tools-core"/>
 			</property>
 		</properties>
 	</rule>

@@ -28,3 +28,12 @@
 | 2026-11-26 | `backup_prefix` ignores `wp-content/upgrade` and `wp-content/upgrade-temp-backup` via filterable `iworks_tools_backup_ignore_paths`; empty (0-byte) dirs never match. | WP 6.3+ creates `upgrade-temp-backup` on most sites; flagging it as Critical is a false positive. |
 | 2026-11-29 | Footer links render as a compact action row and core `v1.2.0` merges only after green CI. | The plugin pages need a clearer footer CTA, and this release keeps the shared core merge/tag gate stricter than the plugin PRs. |
 | 2026-11-29 | Footer uses config keys `site_page_url` and `service_line`, text links only, with `utm_campaign=footer`. | Matches the live iworks.ie `/wp-tools/` pages without a dashboard nag; plugins pass the translated service line in their own text domain. |
+
+## Prompt 15: translation pass (2026-12-15)
+
+- Shipped draft translations for de_DE, fr_FR, es_ES, it_IT and nl_NL; Irish (ga_IE) excluded for v1. Every .po header carries `X-Generator: Cokama draft` and a translator comment asking for a native speaker review.
+- Core text domain is the literal `cokama-tools-core` in `cokama-tools-core` source; the build/Strauss post-step rewrites it to the plugin slug in bundled `vendor-prefixed`, so the plugin POT includes core strings and core strings translate under the plugin domain.
+- Free wordpress.org plugins do not call `load_plugin_textdomain()`; `Domain Path: /languages` is kept. JavaScript uses `wp.i18n`, `wp_set_script_translations()` and `wp i18n make-json --no-purge`.
+- `bin/check-i18n.sh` skips `build/` artifacts so prebuilt bundles are not scanned as source.
+- Version stays 1.2.21, Stable tag unchanged. No zip built or replaced, no SVN commit and no wordpress.org submission in this prompt.
+- Tools-only terms live in `languages/GLOSSARY.md`; shared terms are read only from `cokama-import-tools/cokama-import-core/languages/GLOSSARY.md`.

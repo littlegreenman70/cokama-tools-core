@@ -53,10 +53,10 @@ final class Report {
 		$php     = isset( $meta['php'] ) ? $meta['php'] : PHP_VERSION;
 		$date    = isset( $meta['date'] ) ? $meta['date'] : gmdate( 'c' );
 
-		$lines[] = '- Site: ' . $site;
+		$lines[] = '- ' . __( 'Site', 'cokama-tools-core' ) . ': ' . $site;
 		$lines[] = '- WordPress: ' . $wp;
 		$lines[] = '- PHP: ' . $php;
-		$lines[] = '- Date: ' . $date;
+		$lines[] = '- ' . __( 'Date', 'cokama-tools-core' ) . ': ' . $date;
 		$lines[] = '';
 
 		$grouped = array();
@@ -71,23 +71,30 @@ final class Report {
 			$grouped[ $status ][] = $result;
 		}
 
+		$status_labels = array(
+			'critical'    => Strings::get( 'status_critical' ),
+			'recommended' => Strings::get( 'status_recommended' ),
+			'good'        => Strings::get( 'status_good' ),
+			'info'        => Strings::get( 'status_info' ),
+		);
+
 		$order = array( 'critical', 'recommended', 'good', 'info' );
 		foreach ( $order as $status ) {
 			if ( empty( $grouped[ $status ] ) ) {
 				continue;
 			}
-			$lines[] = '## ' . ucfirst( $status );
+			$lines[] = '## ' . ( isset( $status_labels[ $status ] ) ? $status_labels[ $status ] : $status );
 			$lines[] = '';
 			foreach ( $grouped[ $status ] as $result ) {
 				$lines[] = '### ' . $result->label();
 				$lines[] = $result->description();
 				if ( '' !== $result->why() ) {
 					$lines[] = '';
-					$lines[] = '**Why it matters:** ' . $result->why();
+					$lines[] = '**' . Strings::get( 'why_it_matters' ) . ':** ' . $result->why();
 				}
 				if ( '' !== $result->fix() ) {
 					$lines[] = '';
-					$lines[] = '**How to fix:** ' . $result->fix();
+					$lines[] = '**' . Strings::get( 'how_to_fix' ) . ':** ' . $result->fix();
 				}
 				$lines[] = '';
 			}

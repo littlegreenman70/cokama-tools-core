@@ -14,6 +14,19 @@ if ( ! $iwt_suite ) {
 	$iwt_suite = 'unit';
 }
 
+if ( 'integration' !== $iwt_suite && ! function_exists( '__' ) ) {
+	/**
+	 * Minimal gettext fallback for Brain Monkey unit tests.
+	 *
+	 * @param string $text   Text.
+	 * @param string $domain Text domain.
+	 * @return string
+	 */
+	function __( $text, $domain = 'default' ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
+		return $text;
+	}
+}
+
 if ( 'integration' === $iwt_suite ) {
 	$iwt_wp_tests = getenv( 'WP_TESTS_DIR' );
 	if ( ! $iwt_wp_tests ) {

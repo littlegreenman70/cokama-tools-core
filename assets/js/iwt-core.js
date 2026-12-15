@@ -11,6 +11,10 @@
 	var cfg = window.iwtCore;
 	var strings = cfg.strings || {};
 
+	function __(text, domain) {
+		return window.wp && window.wp.i18n ? window.wp.i18n.__(text, domain) : text;
+	}
+
 	function post(action, data) {
 		var body = new window.FormData();
 		body.append('action', action);
@@ -87,7 +91,7 @@
 		if (result.why) {
 			html +=
 				'<div class="iwt-result__section"><h4>' +
-				escapeHtml(strings.why || 'Why it matters') +
+				escapeHtml(strings.why || __('Why it matters', 'cokama-tools-core')) +
 				'</h4><p>' +
 				escapeHtml(result.why) +
 				'</p></div>';
@@ -95,7 +99,7 @@
 		if (result.fix) {
 			html +=
 				'<div class="iwt-result__section"><h4>' +
-				escapeHtml(strings.fix || 'How to fix') +
+				escapeHtml(strings.fix || __('How to fix', 'cokama-tools-core')) +
 				'</h4><p>' +
 				escapeHtml(result.fix) +
 				'</p></div>';
@@ -143,7 +147,7 @@
 		if (more > 0) {
 			html +=
 				'<p class="iwt-result__matches-more">' +
-				escapeHtml((strings.andNMore || 'and {count} more').replace('{count}', String(more))) +
+				escapeHtml((strings.andNMore || __('and {count} more', 'cokama-tools-core')).replace('{count}', String(more))) +
 				'</p>';
 		}
 		if (data.scan_label) {
@@ -154,10 +158,10 @@
 
 	function groupLabel(status, count) {
 		var map = {
-			critical: strings.groupCritical || 'Critical ({count})',
-			recommended: strings.groupRecommended || 'Recommended ({count})',
-			info: strings.groupInfo || 'Info ({count})',
-			good: strings.passedChecks || 'Passed checks ({count})'
+			critical: strings.groupCritical || __('Critical ({count})', 'cokama-tools-core'),
+			recommended: strings.groupRecommended || __('Recommended ({count})', 'cokama-tools-core'),
+			info: strings.groupInfo || __('Info ({count})', 'cokama-tools-core'),
+			good: strings.passedChecks || __('Passed checks ({count})', 'cokama-tools-core')
 		};
 		var template = map[status] || status + ' ({count})';
 		return template.replace('{count}', String(count));
@@ -243,28 +247,28 @@
 			score +
 			'</span></div><ul class="iwt-summary__counts">' +
 			'<li><button type="button" class="iwt-summary__filter is-active" data-iwt-filter="all">' +
-			escapeHtml(strings.filterAll || 'All') +
+			escapeHtml(strings.filterAll || __('All', 'cokama-tools-core')) +
 			'</button></li>' +
 			'<li><button type="button" class="iwt-summary__filter" data-iwt-filter="critical"><span class="iwt-summary__count">' +
 			critical +
 			'</span> ' +
-			escapeHtml(strings.critical || 'Critical') +
+			escapeHtml(strings.critical || __('Critical', 'cokama-tools-core')) +
 			'</button></li>' +
 			'<li><button type="button" class="iwt-summary__filter" data-iwt-filter="recommended"><span class="iwt-summary__count">' +
 			recommended +
 			'</span> ' +
-			escapeHtml(strings.recommended || 'Recommended') +
+			escapeHtml(strings.recommended || __('Recommended', 'cokama-tools-core')) +
 			'</button></li>' +
 			'<li><button type="button" class="iwt-summary__filter" data-iwt-filter="good"><span class="iwt-summary__count">' +
 			good +
 			'</span> ' +
-			escapeHtml(strings.good || 'Good') +
+			escapeHtml(strings.good || __('Good', 'cokama-tools-core')) +
 			'</button></li>' +
 			(info
 				? '<li><button type="button" class="iwt-summary__filter" data-iwt-filter="info"><span class="iwt-summary__count">' +
 				  info +
 				  '</span> ' +
-				  escapeHtml(strings.info || 'Info') +
+				  escapeHtml(strings.info || __('Info', 'cokama-tools-core')) +
 				  '</button></li>'
 				: '') +
 			'</ul>';
@@ -333,7 +337,7 @@
 	}
 
 	function progressLabel(current, total) {
-		var template = strings.checkingProgress || 'Checking {current} of {total}…';
+		var template = strings.checkingProgress || __('Checking {current} of {total}…', 'cokama-tools-core');
 		return template.replace('{current}', String(current)).replace('{total}', String(total));
 	}
 
@@ -355,7 +359,7 @@
 			button.disabled = true;
 			button.innerHTML =
 				'<span class="spinner is-active" aria-hidden="true"></span> ' +
-				escapeHtml(strings.running || 'Running…');
+				escapeHtml(strings.running || __('Running…', 'cokama-tools-core'));
 		}
 		list.innerHTML = '';
 		list.setAttribute('aria-busy', 'true');
@@ -376,7 +380,7 @@
 					var result = json && json.success ? json.data : {
 						status: 'critical',
 						label: check.label,
-						description: 'Request failed'
+						description: __('Request failed', 'cokama-tools-core')
 					};
 					collected.push(result);
 					list.innerHTML = renderGrouped(collected);
@@ -389,7 +393,7 @@
 			list.removeAttribute('aria-busy');
 			if (button) {
 				button.disabled = false;
-				button.textContent = button.getAttribute('data-label') || 'Run checks';
+				button.textContent = button.getAttribute('data-label') || __('Run checks', 'cokama-tools-core');
 			}
 			var reportEl = document.getElementById('iwt-report-source');
 			if (reportEl) {
@@ -507,9 +511,9 @@
 				var text = el.textContent || '';
 				if (navigator.clipboard && navigator.clipboard.writeText) {
 					navigator.clipboard.writeText(text).then(function () {
-						btn.textContent = strings.copied || 'Copied';
+						btn.textContent = strings.copied || __('Copied', 'cokama-tools-core');
 						window.setTimeout(function () {
-							btn.textContent = strings.copy || 'Copy';
+							btn.textContent = strings.copy || __('Copy', 'cokama-tools-core');
 						}, 1500);
 					});
 				}

@@ -41,7 +41,9 @@
 		"test": [
 			"@test:unit",
 			"@test:integration"
-		]
+		],
+		"i18n": "bash bin/build-i18n.sh",
+		"check:i18n": "bash bin/check-i18n.sh"
 	},
 	"config": {
 		"allow-plugins": {

@@ -123,8 +123,6 @@ final class Core {
 			$args['menu_title'] = $args['name'];
 		}
 
-		Strings::set_text_domain( (string) $args['text_domain'] );
-
 		$instance = new self( $args );
 		$instance->suite->register();
 		$instance->assets->hooks();

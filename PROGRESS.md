@@ -60,3 +60,12 @@ Repo path: `/opt/homebrew/var/www/cokama-tools-core`
 | 6 Version 1.0.1 + examples + tag | done | Tag v1.0.1 |
 
 Earlier v1.0.0 work remains complete (see git history / tag `v1.0.0`).
+
+## Prompt 15: translation pass (2026-12-15)
+
+- `src/Strings.php` now uses the literal `'cokama-tools-core'` domain for every user-facing string; `set_text_domain()` removed.
+- Shared JS strings wrapped in `wp.i18n` gettext calls; `Assets.php` adds `wp-i18n` and calls `wp_set_script_translations()`.
+- `languages/GLOSSARY.md` added with Tools-only terminology.
+- `bin/check-i18n.sh` added (WPCS i18n sniff + JS literal check) and wired into CI; `composer i18n` / `check:i18n` scripts available.
+- Core strings flow into each plugin POT through the rewritten vendor-prefixed copy; health-check translation test covers a core string under the plugin domain.
+- Next: nightly review (full PHPUnit, Playwright, screenshots, local smoke, Plugin Check, zip build, CI checks).
