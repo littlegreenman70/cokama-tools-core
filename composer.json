@@ -35,7 +35,7 @@
 	},
 	"scripts": {
 		"lint": "phpcs",
-		"analyse": "phpstan analyse --memory-limit=512M",
+		"analyse": "phpstan analyse --memory-limit=1G",
 		"test:unit": "IWT_TESTSUITE=unit phpunit --testsuite unit",
 		"test:integration": "IWT_TESTSUITE=integration phpunit --testsuite integration",
 		"test": [
