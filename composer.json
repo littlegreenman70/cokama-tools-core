@@ -6,7 +6,7 @@
 	"authors": [
 		{
 			"name": "iWorks Ireland",
-			"homepage": "https://www.iworks.ie"
+			"homepage": "https://cokama.com"
 		}
 	],
 	"require": {
@@ -35,13 +35,15 @@
 	},
 	"scripts": {
 		"lint": "phpcs",
-		"analyse": "phpstan analyse --memory-limit=512M",
+		"analyse": "phpstan analyse --memory-limit=1G",
 		"test:unit": "IWT_TESTSUITE=unit phpunit --testsuite unit",
 		"test:integration": "IWT_TESTSUITE=integration phpunit --testsuite integration",
 		"test": [
 			"@test:unit",
 			"@test:integration"
-		]
+		],
+		"i18n": "bash bin/build-i18n.sh",
+		"check:i18n": "bash bin/check-i18n.sh"
 	},
 	"config": {
 		"allow-plugins": {

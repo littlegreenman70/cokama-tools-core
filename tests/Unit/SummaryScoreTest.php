@@ -22,7 +22,6 @@ final class SummaryScoreTest extends TestCase {
 		Monkey\setUp();
 		Functions\when( 'esc_attr' )->returnArg( 1 );
 		Functions\when( 'esc_html' )->returnArg( 1 );
-		Functions\when( 'translate' )->returnArg( 1 );
 	}
 
 	protected function tearDown(): void {

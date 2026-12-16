@@ -24,7 +24,7 @@ final class Core {
 	 *
 	 * @var string
 	 */
-	const VERSION = '1.3.1';
+	const VERSION = '1.3.6';
 
 	/**
 	 * Plugin configuration.
@@ -122,8 +122,6 @@ final class Core {
 		if ( '' === $args['menu_title'] ) {
 			$args['menu_title'] = $args['name'];
 		}
-
-		Strings::set_text_domain( (string) $args['text_domain'] );
 
 		$instance = new self( $args );
 		$instance->suite->register();

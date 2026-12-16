@@ -82,7 +82,12 @@ final class Assets {
 
 		$this->load_failed = false;
 		wp_register_style( $handle, $base . 'assets/css/iwt-core.css', array(), $version );
-		wp_register_script( $handle, $base . 'assets/js/iwt-core.js', array(), $version, true );
+		wp_register_script( $handle, $base . 'assets/js/iwt-core.js', array( 'wp-i18n' ), $version, true );
+		$lang_path = dirname( __DIR__, 2 ) . '/languages';
+		if ( ! is_dir( $lang_path ) ) {
+			$lang_path = $this->root . '/languages';
+		}
+		wp_set_script_translations( $handle, 'cokama-tools-core', $lang_path );
 	}
 
 	/**

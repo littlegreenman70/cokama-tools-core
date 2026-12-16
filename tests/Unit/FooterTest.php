@@ -46,15 +46,15 @@ final class FooterTest extends TestCase {
 		$html = $this->render_footer(
 			array(
 				'slug'          => 'cokama-health-check',
-				'site_page_url' => 'https://iworks.ie/wp-tools/health-check/',
+				'site_page_url' => 'https://cokama.com/tools/health-check/',
 				'service_line'  => 'Rather someone fixed these for you? iWorks Ireland can look after your site on a yearly plan →',
 				'wporg_url'     => 'https://wordpress.org/plugins/cokama-health-check/',
 			)
 		);
 
 		$this->assertStringContainsString( 'More free Cokama plugins by iWorks Ireland →', $html );
-		$this->assertStringContainsString( 'https://iworks.ie/wp-tools/?utm_source=wp-plugin&utm_medium=cokama-health-check&utm_campaign=footer', $html );
-		$this->assertStringContainsString( 'https://iworks.ie/wp-tools/health-check/?utm_source=wp-plugin&utm_medium=cokama-health-check&utm_campaign=footer', $html );
+		$this->assertStringContainsString( 'https://cokama.com/tools/?utm_source=wp-plugin&utm_medium=cokama-health-check&utm_campaign=footer', $html );
+		$this->assertStringContainsString( 'https://cokama.com/tools/health-check/?utm_source=wp-plugin&utm_medium=cokama-health-check&utm_campaign=footer', $html );
 		$this->assertStringContainsString( 'Rather someone fixed these for you?', $html );
 		$this->assertStringContainsString( 'Rate this plugin', $html );
 		$this->assertStringNotContainsString( 'Need a custom plugin', $html );
@@ -71,8 +71,8 @@ final class FooterTest extends TestCase {
 			)
 		);
 
-		$this->assertStringContainsString( 'https://iworks.ie/wp-tools/?utm_source=wp-plugin&utm_medium=cokama-migrate&utm_campaign=footer', $html );
-		$this->assertStringNotContainsString( 'wp-tools/migrate', $html );
+		$this->assertStringContainsString( 'https://cokama.com/tools/?utm_source=wp-plugin&utm_medium=cokama-migrate&utm_campaign=footer', $html );
+		$this->assertStringNotContainsString( 'tools/migrate', $html );
 		$this->assertStringNotContainsString( 'Rate this plugin', $html );
 	}
 
